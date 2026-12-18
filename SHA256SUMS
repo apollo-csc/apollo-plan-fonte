@@ -18,14 +18,14 @@ c2640921048b685481f6d035f3e948cbc80142f81ff5bef8d11b7a5003da8bed  ./.npmrc
 addcbffdd3fb87d825317eaad106efc04247e6fbeba2c0f973f4eee8fa99bd72  ./.oxlintrc.json
 5ef84118a2079117b0212ff983afedefbe34d22d39f6d9422a490a15f66053fb  ./.prettierignore
 dbffb42670dc9a6b93e12b17ab8b73537708037e001381686b3353de7ecf7d93  ./AGENTS.md
-adb8613f09a7f84f370b5a439f4e8258736ae9bb5a797f12a46b9d8edda9d3d4  ./AVISO-LICENCA.md
+6d87e28725ab6a291e2c08a6b8fbec6711115b939ad77e052be11a08288ac779  ./AVISO-LICENCA.md
 8528f0debf1cf519056d246d4c083bdb6e8c8dee544adc81e231130097d6abfb  ./CODEOWNERS
 871c7a23b3e8f187c55484bc82027337da6ae626534823cdef9c0c6d3e8a385a  ./CODE_OF_CONDUCT.md
 95d12bb12ba18abac8f06f7cdc387f1ec29f3d87fe9be14b1ceceac348a02fa8  ./CONTRIBUTING.md
 ad1bf05b64103bacbc72763e6e24b4a9e0f80fbaad12630935a67783258c8a0e  ./COPYRIGHT.txt
 626df62cf18d0b37708d3e4f0bd26ecf85ad556a65cfbc9cc870a27700a58da0  ./COPYRIGHT_CHECK.md
 0a4acb10f33c93841a8eedac172152096383ceaf7eb5a0aa7e303951cf204c7e  ./LICENSE.txt
-36639cdcfc15cca7316382f6c4207de0498fecf8de603cea384002bca5ba38bd  ./MODIFICACOES-APOLLO.md
+ab3a8814bbeb90d2004d43962cbc8262ab5ddca9a193e00cb98fe5600edc9be1  ./MODIFICACOES-APOLLO.md
 1527e5cd40ef95906faebb6f795e1260321e8296f97b9cc6365a77983197d677  ./README.md
 bc4f08e6d0b905db229ba298e9752606e276805824588dc2ef745953d22b0cd9  ./SECURITY.md
 b86878ecb2b284995b91aab372675c17d33e12a7782d2f3246949965db504e87  ./apps/admin/.dockerignore
@@ -1145,7 +1145,7 @@ d127d2599165df3ad7aab418017d2a6b02f22ede5657954496a22db318c08d5f  ./apps/space/t
 d5951ea285d971163c83672fc6a9c652f941f0891601146508a31f601538ff89  ./apps/web/.gitignore
 5ef84118a2079117b0212ff983afedefbe34d22d39f6d9422a490a15f66053fb  ./apps/web/.prettierignore
 f1cb397ba13bc6c3829e5b0a3343cb0518b2554b0bcdfb50fe2f30dc9b0acd3d  ./apps/web/Dockerfile.dev
-d685cf4b4824773b36825dfaeb766cb7622d744fb6fd7644817634c809bd6e23  ./apps/web/Dockerfile.web
+ea3d4ef72f3df2cfcad5991a0dbe5b557c3500df55047dd9e2af2c497eca4abb  ./apps/web/Dockerfile.web
 4d8b01416f82a39dd62e42dd0b14a3d549e9ca56dab8dc389332897674eef781  ./apps/web/app/(all)/[workspaceSlug]/(projects)/_sidebar.tsx
 1aacf47d084b72eee9487c1a38a1ab2459a3f4ba364849d9455defa9800b0c94  ./apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/header.tsx
 d228b502deed6df172f7d718be6e2d0ccd2c8e1eaa9cb73b74fd4b221aa70787  ./apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/layout.tsx
@@ -2114,8 +2114,8 @@ af3f36e4082a5fe05dd3f4287ed4ab5a51343d23d5b177195d577c01533b1796  ./apps/web/cor
 85a21e6de2b58c592be36d3a87dbeb94c68aab2b4b1bd2295815c9ea355c13c4  ./apps/web/core/components/appearance/theme-switcher.tsx
 baf7df06e49b6734b44d9d658d5b758f73d2360c0b0bbf29cb07989769d736b7  ./apps/web/core/components/archives/archive-tabs-list.tsx
 ef25920de7447eb4175e1cdd3e2d46a4ab880b5470f5a83d494d7b8460fd9cec  ./apps/web/core/components/archives/index.ts
-1476b1334f18d22a88324aca32718c4f57850f6a8a0d4442c2cb0ffdf28e7f42  ./apps/web/core/components/auth-screens/apollo-login-shell.tsx
-24b07e82b97be94fa92245cc691e0446549dd9edbd28f0768b5221916b882c41  ./apps/web/core/components/auth-screens/apollo-login.css
+71ef0a9c2034f43f55f735b326896be574df3c3eb58f46fd6ad2b409ea2bdab6  ./apps/web/core/components/auth-screens/apollo-login-shell.tsx
+57f105aa4495811cf151b45d20f10472161e3e5caa04b58c98154ccc60cc21ae  ./apps/web/core/components/auth-screens/apollo-login.css
 374d59a0b343dc81f6744478de9badb1fe919a084c7b1a6e2dfa74d75f2f37bb  ./apps/web/core/components/auth-screens/auth-base.tsx
 3d54589fd6ee9a97554dac9dd259cf8e190a659e4bab67dd7e2a0ab187a9a484  ./apps/web/core/components/auth-screens/footer.tsx
 ce7ca4d91ac94985570440959f4cb30c66edba15b790ec6f5ee21b3474805b9b  ./apps/web/core/components/auth-screens/header.tsx
@@ -3351,7 +3351,7 @@ c4bb58a3f698a918b399a60934a2289ce61e259db9a9ca9088c783a9b31f6ead  ./apps/web/cor
 8b08f4d0f5094eea42cfe367164721fdab97ea8af5157e1253c7909cd26f857d  ./apps/web/core/components/workspace/sidebar/favorites/favorites.helpers.ts
 5ca8338aebca86d7db324c51ef994cf45504059eb2846af937ff5c64646a8cbb  ./apps/web/core/components/workspace/sidebar/favorites/new-fav-folder.tsx
 bea135485a943faf47150889b603bde75c1962bfc3d1237021e50e6f9f18b7e6  ./apps/web/core/components/workspace/sidebar/help-section/index.ts
-4a981d252c31911d6e036ae3828d7ee16b6c6363ff0069458a6f8c6024dd1a02  ./apps/web/core/components/workspace/sidebar/help-section/root.tsx
+50f17fc70cc556f37d390b659452fd4f94c58a60c6a6d604f5bf50fb1e4ae08f  ./apps/web/core/components/workspace/sidebar/help-section/root.tsx
 d86d1dee9357772e9677fb138eccff5db05e14006716b2f949bd01d8fa23098f  ./apps/web/core/components/workspace/sidebar/project-navigation.tsx
 b1a4364ff5dfa99cad37d71362acc99b18de2176735e6c5b0b64084d9df5d144  ./apps/web/core/components/workspace/sidebar/projects-list-item.tsx
 b606fa2ac21afe04b192b1fb5a2dd85bc58adff4c25ef345079d42f5b98fc8b7  ./apps/web/core/components/workspace/sidebar/projects-list.tsx
@@ -3687,7 +3687,7 @@ ff04df3c89c7d6b7e4d129a7bf153a5a04f8eb1b1fce6ccd981e47b5ae495e3b  ./brand/apollo
 1d8a69c9c3c861e3868db51bae4a0d0eb5cddb8d998714fe81fff681113e5aef  ./brand/apolloplan-lockup-branco.svg
 3dc9a81ec62aa7feb0542cc0defe029c8230fe81d6b28e7454ea6acca89f32d1  ./brand/apolloplan-lockup-verde.png
 b454b72d1044a09dea9314fe1421c91ff35c4ebca070b9d0853a2128910eb555  ./brand/apolloplan-lockup-verde.svg
-a45cc29bc5ddf74af1c8775f7cade76f7ca5e7436fa106c22d3c4b84d4ed13c4  ./build.apollo.yml
+ff6bd6b8e3e51023279974bef85ccf86646b6221ddaca0293b3543c33d080357  ./build.apollo.yml
 244e122a697892e72f38c40d8029bd44484e7902825c915a99ff275dc9900525  ./deployments/aio/community/Dockerfile
 6946f9d7278a20936e489a7ed378bcb64f683f6aaa45a000342e6693eb2dabfe  ./deployments/aio/community/README.md
 29996bfc0bb4c07276afc55bda1c87c45d6754a4728da6bec05762e69e529e24  ./deployments/aio/community/build.sh
@@ -3724,7 +3724,7 @@ f8b3aad30f2985376486f52135b3a26273c637f9b20dd7052e549ed37c04e2cc  ./packages/cod
 3bca582fd760f89e50abe56950f36ffee75c1e72aa0c504a0de3972e4020b507  ./packages/codemods/tsconfig.json
 2d4ac4b984c9b3891a9eabb63b9b5c9e6164b291453e8071055a56d68d67bfda  ./packages/codemods/vitest.config.ts
 5ef84118a2079117b0212ff983afedefbe34d22d39f6d9422a490a15f66053fb  ./packages/constants/.prettierignore
-a4d2259e02246ede6cce78357c101af84322362ffb629c6213f1cf754a0589a1  ./packages/constants/package.json
+ed69ab51c5a50705c3ee436e7de4d288b5c5d945f906fb56ae9ec1b1c697f151  ./packages/constants/package.json
 7dbdba33fe60d22eb583c35a1b8ac547f5b9d22cb8f1d123333c3ce451e74ef4  ./packages/constants/src/ai.ts
 327689bc01f7a9b505b860360e04f6958988e015439c61453f8ebeb8c97e9e39  ./packages/constants/src/analytics/common.ts
 9385a83448474ada20b746900382412634d8c092b81c53bf97310eaaa7c2596a  ./packages/constants/src/analytics/index.ts
@@ -3743,7 +3743,7 @@ ee4f9be3bb40618db1741b0862e14039c3722e5a5892250f04a5ab60ec869ead  ./packages/con
 af486c051bff9fbaf0e251ebc8aebcbfd50a1fe3b67e8acd863afffcafeffb00  ./packages/constants/src/filter.ts
 d632ae8ab5e65e7bde96977918826f36b58ff69f82757139c126800838404a9c  ./packages/constants/src/graph.ts
 77af3bbb09263fea1a6ec5d7d25a7451c87d5970b44ec1c9a9cd60d17855067b  ./packages/constants/src/icon.ts
-801892c2a169104ce7e0da10087179dab852961cb7095b71dec91ac3e3d9ab42  ./packages/constants/src/index.ts
+f96c2341883465795fbdcbcf8a14fc1e71af5e0df11b477572109840d5aed929  ./packages/constants/src/index.ts
 e2447df65c05b22a2b8b1a02d07ca43fac1811eb25ef7d2cbe0ed6a14bd562eb  ./packages/constants/src/instance.ts
 278842ef93202c7caf41caa3d405cf11da0b74980daa1c57e65090a6d98c0f53  ./packages/constants/src/intake.ts
 301980e58a4fcecbdf65b2742ef53de4fce3c8e779d9eb53f996f876b156103a  ./packages/constants/src/issue/common.ts
@@ -3770,6 +3770,7 @@ a2a015849066ff0485ea31db2a3836ffcf0153ea3e2cdeda1dab30f6c41f9d6b  ./packages/con
 8686061f633e1052f4bc41b5505d49b869a370cfd46de90df47f5d5b3bfc2f7d  ./packages/constants/src/settings/project.ts
 30337bb889ee26e4b73ec0c68e8dbc0ea8c2d0d0fda994a43847461127f4f3e3  ./packages/constants/src/settings/workspace.ts
 a655b6073597eda834ace31e91935642ec5af64b4284ac295ea9d70d563115c6  ./packages/constants/src/sidebar.ts
+d08977ac1c6b19ff77f8057412911562229b8e408396e321d4077bb61e293e7a  ./packages/constants/src/source-code.ts
 693731e32a7602cbc236215a805037a9079f20ac6e621c0ff3e3ea101556ba40  ./packages/constants/src/spreadsheet.ts
 6aa1b0bc9e853d0a1d527818da694b8eec0223fe0585a8ea5a00f0a4b549b9c4  ./packages/constants/src/state.ts
 910a7be749a3bb5bb71b465728a34b3c16748aa550a5f75ae36adb279793dc51  ./packages/constants/src/stickies.ts
@@ -3781,6 +3782,7 @@ a2fbc792300ea4b8d89bfe98f30b6f9fcbf58d1c218b8fbc1427ee29384bf77c  ./packages/con
 bcfb96d25dd4fc3ee0cebed68d61a6898a417dc92ef21545153ad657666d3c51  ./packages/constants/src/views.ts
 042ccf33a3a5a4d00aca9129fa334bcdb595ccf1e5fab9e23d8af3d627c3043f  ./packages/constants/src/workspace-drafts.ts
 c2f07e001ce265c5cf287a97e69823e738faa2704bf7bf6a2baac983c7701105  ./packages/constants/src/workspace.ts
+62b886efb3d75f6584ce8ae4f08fd295a82582b469e44bc77f5fd549674e1b14  ./packages/constants/tests/source-code.test.ts
 e9eb07b358eab038ab55185491b0db21165c140d2661bbe867a96b5a2aa13bfa  ./packages/constants/tsconfig.json
 7f5bf17fa46e87b7026046831f0176f236a1050e080323df91c7e67f723c5a97  ./packages/constants/tsdown.config.ts
 5ef84118a2079117b0212ff983afedefbe34d22d39f6d9422a490a15f66053fb  ./packages/decorators/.prettierignore
@@ -4051,12 +4053,12 @@ ff0eac0356184362be3fa70e0444688855776b98e13a4a2319e25a698c131f1f  ./packages/i18
 c07e66ec6916e9cdafdba3f5c658bfe7df5a82c6c86be05dc158656efbf4a175  ./packages/i18n/src/locales/en/core.ts
 2bb380c1e6d1539685cad169fa970ab7835c10db7ef0582f4a1d3d6056eeeb4f  ./packages/i18n/src/locales/en/editor.ts
 f808820f975ffab12f7ae61e404c5b0760cdb9daba7d5c1ffbdbdcff836cffeb  ./packages/i18n/src/locales/en/empty-state.ts
-700d7ed3d72a7e84ef0f13384e1f99685b78075e4d9f9f2993b8b620e46e084b  ./packages/i18n/src/locales/en/translations.ts
+17171b7c54cebae763aa34bd8d8a6bf33fb78a9482016c1d0c2688825769dd18  ./packages/i18n/src/locales/en/translations.ts
 de098ad5986237a485d2d0e84cfc2e3e1cced1a43838f2c69c167118af777ef6  ./packages/i18n/src/locales/index.ts
 617d60ee2cd751055b8141d4a21fed2f22bf2978c25c18099191e72a4d1cd07c  ./packages/i18n/src/locales/pt-BR/accessibility.ts
 2bb380c1e6d1539685cad169fa970ab7835c10db7ef0582f4a1d3d6056eeeb4f  ./packages/i18n/src/locales/pt-BR/editor.ts
 29fa4c95a1bcce80e7fc2d82d3b1a1d082247a3e5c79dc3b01fa134df8ac8317  ./packages/i18n/src/locales/pt-BR/empty-state.ts
-6fa3ce8bb8793efa405e55247609c8ae75104ea3e5b31f89cb653d25e27231a2  ./packages/i18n/src/locales/pt-BR/translations.ts
+0eac664e3a2e72683d318e5d55736f51ee6e7dcefa848ad5189d6f0f283f2196  ./packages/i18n/src/locales/pt-BR/translations.ts
 a399de3ec9eb7d2241d77be966da1a06b63c49651681b9e6ad88b1172a321898  ./packages/i18n/src/store/index.ts
 9ca788ff9fce5f7fbaefa9538833dcde9c160d4fd3ecfdb05bec27dbd46d2954  ./packages/i18n/src/types/index.ts
 56d080fee1deb7d0aa9c89f39aa0f9b551ad9268960f7519e2e3f8de1451d070  ./packages/i18n/src/types/language.ts
@@ -4917,4 +4919,4 @@ d933df74b0716a970a00f9d417424e2e14e629869a1596e5dd66897caa569df5  ./packages/uti
 f83949233df21053fe278cfefc267e541b01e692798068efdaf12a358e21de4b  ./pnpm-lock.yaml
 67d8bb2538300213b08b1a233b31b9dae025bf0508b1caec053a76fe7a4b065b  ./pnpm-workspace.yaml
 1f5e03898f4f517fc31fee36da9445d030e2c08c4e1948bf7eb2b70273f5c9bd  ./setup.sh
-4fba73753eeb14e1e3ae16369da04c2c28c0c838176bd5a7ec6a15a7bff4bca0  ./turbo.json
+38e1952c8c03db30079363a38d3e9f867b37203046ef4b82576de81f5c47e8f3  ./turbo.json

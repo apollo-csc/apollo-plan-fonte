@@ -5,6 +5,8 @@
  */
 
 import React from "react";
+import { SOURCE_CODE_URL } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 // Tela de login no padrão dos apps Apollo ("terminal emerald") — os mesmos
 // arquivos de arte/fonte do ApolloDesk e do ApolloCloud, copiados, não gerados.
 import ApolloPlanLockup from "@/app/assets/auth/apollo-login/apolloplan-lockup.png?url";
@@ -39,12 +41,22 @@ export function ApolloLoginTitulo({ children }: { children: React.ReactNode }) {
 }
 
 export function ApolloLoginRodape() {
+  const { t } = useTranslation();
   return (
     <>
       {/* Texto puro, sem links — igual ao Desk e ao Mail: as páginas de Termos e
           Privacidade ainda não existem no site, e link quebrado no login é pior. */}
       <p className="alogin-legal">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p>
       <p className="alogin-assinatura">ApolloPlan</p>
+      {/* APOLLO-541: aviso da AGPL-3.0 (seção 13). Some se a build não trouxer a URL. */}
+      {SOURCE_CODE_URL && (
+        <p className="alogin-fonte" data-testid="apollo-source-code-login">
+          {t("login_free_software_notice")}{" "}
+          <a href={SOURCE_CODE_URL} target="_blank" rel="noopener noreferrer">
+            {t("login_source_code_link")}
+          </a>
+        </p>
+      )}
     </>
   );
 }

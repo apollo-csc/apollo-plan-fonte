@@ -33,6 +33,7 @@ export * from "./project";
 export * from "./rich-filters";
 export * from "./settings";
 export * from "./sidebar";
+export * from "./source-code";
 export * from "./spreadsheet";
 export * from "./state";
 export * from "./stickies";

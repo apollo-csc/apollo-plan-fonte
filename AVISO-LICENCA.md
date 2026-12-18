@@ -4,7 +4,7 @@ O ApolloPlan é uma versão modificada do **Plane Community Edition**
 (Copyright (c) 2023-present Plane Software, Inc. and contributors),
 distribuída sob a **GNU Affero General Public License v3.0** (arquivo `LICENSE.txt`).
 
-- Versão: `v1.3.2-apollo` (commit de origem `5c665c8d03562f432e6606af4b2b6beb09786473`, de 2026-12-01)
+- Versão: `v1.3.3-apollo` (commit de origem `740d72e4e478ff0d502e31d9f871bf07130e9f79`, de 2026-12-18)
 - Base do upstream: Plane CE `v1.3.1` (commit `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`)
 - Modificações: Apollo Solution, 2026. A lista dos arquivos modificados,
   incluídos e removidos em relação à base está em `MODIFICACOES-APOLLO.md`.

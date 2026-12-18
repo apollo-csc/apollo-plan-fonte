@@ -307,6 +307,17 @@
   font-size: 11px;
   color: #6b746f;
 }
+/* APOLLO-541: aviso do código-fonte (AGPL), letra pequena abaixo da assinatura */
+.apollo-login .alogin-fonte {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: #6b746f;
+}
+.apollo-login .alogin-fonte a {
+  color: inherit;
+  text-decoration: underline;
+}
 
 /* ── Telas estreitas: sem split, painel fora ───────────────────────────── */
 @media (max-width: 1100px) {

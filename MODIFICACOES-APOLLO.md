@@ -1,6 +1,6 @@
 # Modificações da Apollo Solution em relação ao Plane CE v1.3.1
 
-Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `5c665c8d03562f432e6606af4b2b6beb09786473`.
+Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `740d72e4e478ff0d502e31d9f871bf07130e9f79`.
 Legenda: A = incluído, M = modificado, D = removido, R = renomeado.
 
 ```
@@ -250,6 +250,7 @@ M	apps/space/public/favicon/android-chrome-192x192.png
 M	apps/space/public/favicon/android-chrome-512x512.png
 M	apps/space/public/site.webmanifest.json
 M	apps/space/store/issue-detail.store.ts
+M	apps/web/Dockerfile.web
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/active-cycles/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/analytics/[tabId]/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/browse/[workItem]/work-item-header.tsx
@@ -896,6 +897,7 @@ A	brand/apolloplan-lockup-branco.svg
 A	brand/apolloplan-lockup-verde.png
 A	brand/apolloplan-lockup-verde.svg
 A	build.apollo.yml
+M	packages/constants/package.json
 M	packages/constants/src/analytics/common.ts
 M	packages/constants/src/auth/core.ts
 M	packages/constants/src/auth/index.ts
@@ -904,6 +906,7 @@ M	packages/constants/src/dashboard.ts
 M	packages/constants/src/endpoints.ts
 M	packages/constants/src/estimates.ts
 M	packages/constants/src/filter.ts
+M	packages/constants/src/index.ts
 M	packages/constants/src/intake.ts
 M	packages/constants/src/issue/common.ts
 M	packages/constants/src/members.ts
@@ -915,10 +918,12 @@ M	packages/constants/src/rich-filters/operator-labels/core.ts
 M	packages/constants/src/settings/profile.ts
 M	packages/constants/src/settings/project.ts
 M	packages/constants/src/settings/workspace.ts
+A	packages/constants/src/source-code.ts
 M	packages/constants/src/state.ts
 M	packages/constants/src/subscription.ts
 M	packages/constants/src/themes.ts
 M	packages/constants/src/workspace.ts
+A	packages/constants/tests/source-code.test.ts
 M	packages/editor/src/core/components/links/link-edit-view.tsx
 M	packages/editor/src/core/components/menus/block-menu-options.tsx
 M	packages/editor/src/core/components/menus/block-menu.tsx
@@ -1073,4 +1078,5 @@ M	packages/utils/src/work-item-filters/configs/filters/priority.ts
 M	packages/utils/src/work-item-filters/configs/filters/project.ts
 M	packages/utils/src/work-item-filters/configs/filters/state.ts
 M	packages/utils/src/work-item-filters/configs/filters/user.ts
+M	turbo.json
 ```
