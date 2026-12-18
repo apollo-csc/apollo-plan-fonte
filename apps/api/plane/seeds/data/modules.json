@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Fluxo central (Sistema)",
+        "project_id": 1,
+        "sort_order": 1,
+        "status": "planned",
+        "description": "Gerencie, visualize e acompanhe seus itens de trabalho nas diferentes visualizações."
+    },
+    {
+        "id": 2,
+        "name": "Primeiros passos (Funcionalidade)",
+        "project_id": 1,
+        "sort_order": 2,
+        "status": "backlog",
+        "description": "Tudo para começar — criar um projeto, convidar o time."
+    },
+    {
+        "id": 3,
+        "name": "Configuração do workspace (Área)",
+        "project_id": 1,
+        "sort_order": 3,
+        "status": "in-progress",
+        "description": "A camada de personalização — configurações, etiquetas, automações."
+    }
+]

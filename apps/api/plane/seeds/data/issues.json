@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "name": "Bem-vindo ao Apollo 👋",
+    "sequence_id": 1,
+    "description_html": "<p class=\"editor-paragraph-block\">Boas-vindas ao <strong>ApolloPlan</strong> — a plataforma de gestão de projetos e wiki da Apollo Solution.</p><p class=\"editor-paragraph-block\">Este projeto de demonstração é um tour guiado: cada card numerado ensina um conceito essencial, na ordem certa. Abra os cards <strong>1</strong> a <strong>6</strong> e siga os passos — em poucos minutos você domina o fluxo básico.</p><p class=\"editor-paragraph-block\"><strong>Dica:</strong> repare que cada card deste projeto tem estado, prioridade, ciclo e módulo — os mesmos recursos que você vai usar no trabalho de verdade.</p><p class=\"editor-paragraph-block\">Quando terminar o tour, você pode arquivar ou excluir este projeto sem medo: ele existe só para te apresentar a ferramenta.</p>",
+    "description_stripped": "Boas-vindas ao ApolloPlan — a plataforma de gestão de projetos e wiki da Apollo Solution. Este projeto de demonstração é um tour guiado: cada card numerado ensina um conceito essencial, na ordem certa. Abra os cards 1 a 6 e siga os passos — em poucos minutos você domina o fluxo básico.  Dica: repare que cada card deste projeto tem estado, prioridade, ciclo e módulo — os mesmos recursos que você vai usar no trabalho de verdade. Quando terminar o tour, você pode arquivar ou excluir este projeto sem medo: ele existe só para te apresentar a ferramenta.",
+    "sort_order": 1000,
+    "state_id": 4,
+    "labels": [],
+    "priority": "urgent",
+    "project_id": 1,
+    "cycle_id": 1,
+    "module_ids": [
+      1
+    ]
+  },
+  {
+    "id": 2,
+    "name": "1. Crie projetos 🎯",
+    "sequence_id": 2,
+    "description_html": "<p class=\"editor-paragraph-block\">Um <strong>Projeto</strong> é onde o trabalho acontece: ele organiza os itens de trabalho, ciclos, módulos e páginas de um mesmo esforço.</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Na barra lateral esquerda, encontre a seção <strong>Projetos</strong>.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Passe o mouse sobre ela e clique no ícone <strong>+</strong> que aparece.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Dê um nome ao projeto e preencha os detalhes no modal.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Escolha o tipo de acesso: <strong>Público</strong> (qualquer membro do workspace, exceto convidados, pode ver e entrar) ou <strong>Privado</strong> (só quem você convidar).</p></li></ol><p class=\"editor-paragraph-block\"><strong>Dica:</strong> de qualquer tela, pressione a tecla <strong>P</strong> para criar um projeto rapidamente.</p>",
+    "sort_order": 2000,
+    "state_id": 2,
+    "labels": [
+      2
+    ],
+    "priority": "high",
+    "project_id": 1,
+    "cycle_id": 1,
+    "module_ids": [
+      1
+    ]
+  },
+  {
+    "id": 3,
+    "name": "2. Convide seu time 🤜🤛",
+    "sequence_id": 3,
+    "description_html": "<p class=\"editor-paragraph-block\">Trabalho em equipe começa convidando as pessoas para o workspace:</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Clique no nome do workspace no canto superior esquerdo e escolha <strong>Configurações</strong>.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Abra a aba <strong>Membros</strong> e clique em <strong>Adicionar membro</strong>.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Informe o e-mail da pessoa e escolha um papel: <strong>Administrador</strong>, <strong>Membro</strong> ou <strong>Convidado</strong> — o papel define o que ela pode fazer no workspace.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">A pessoa recebe o convite por e-mail. Depois que entrar, adicione-a aos projetos certos.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Para isso, abra as <strong>Configurações</strong> do projeto, seção <strong>Membros</strong>, e atribua o papel dela naquele projeto.</p></li></ol><p class=\"editor-paragraph-block\"><strong>Dica:</strong> o papel no projeto pode ser diferente do papel no workspace — use isso para dar acesso fino por projeto.</p>",
+    "description_stripped": "Trabalho em equipe começa convidando as pessoas para o workspace:  Clique no nome do workspace no canto superior esquerdo e escolha Configurações .  Abra a aba Membros e clique em Adicionar membro .  Informe o e-mail da pessoa e escolha um papel: Administrador , Membro ou Convidado — o papel define o que ela pode fazer no workspace.  A pessoa recebe o convite por e-mail. Depois que entrar, adicione-a aos projetos certos.  Para isso, abra as Configurações do projeto, seção Membros , e atribua o papel dela naquele projeto.   Dica: o papel no projeto pode ser diferente do papel no workspace — use isso para dar acesso fino por projeto.",
+    "sort_order": 3000,
+    "state_id": 1,
+    "labels": [],
+    "priority": "high",
+    "project_id": 1,
+    "cycle_id": 1,
+    "module_ids": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": 4,
+    "name": "3. Crie e atribua itens de trabalho ✏️",
+    "sequence_id": 4,
+    "description_html": "<p class=\"editor-paragraph-block\">O <strong>item de trabalho</strong> é o bloco fundamental do projeto — a tarefa concreta que move o trabalho adiante.</p><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Clique em <strong>Adicionar item de trabalho</strong> no canto superior direito da tela de Itens de trabalho.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Dê um título claro e detalhe o que for preciso na descrição.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Defina o essencial: <strong>responsável</strong> (pode ser você!), <strong>prioridade</strong> e <strong>datas</strong> de início e entrega, se houver prazo.</p></li></ol><p class=\"editor-paragraph-block\"><strong>Dica:</strong> pressione <strong>C</strong> de qualquer lugar do projeto para criar um item de trabalho na hora.</p>",
+    "description_stripped": "O item de trabalho é o bloco fundamental do projeto — a tarefa concreta que move o trabalho adiante.  Clique em Adicionar item de trabalho no canto superior direito da tela de Itens de trabalho.  Dê um título claro e detalhe o que for preciso na descrição.  Defina o essencial: responsável (pode ser você!), prioridade e datas de início e entrega, se houver prazo.   Dica: pressione C de qualquer lugar do projeto para criar um item de trabalho na hora.",
+    "sort_order": 4000,
+    "state_id": 3,
+    "labels": [
+      2
+    ],
+    "priority": "high",
+    "project_id": 1,
+    "cycle_id": 1,
+    "module_ids": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": 5,
+    "name": "4. Visualize o trabalho 🔮",
+    "sequence_id": 5,
+    "description_html": "<p class=\"editor-paragraph-block\">O Apollo oferece vários jeitos de olhar para o mesmo trabalho — escolha o que serve à pergunta que você quer responder.</p><h2 class=\"editor-heading-block\">Alterne entre layouts</h2><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Na barra superior do projeto, repare nos ícones de layout: <strong>Lista</strong>, <strong>Quadro</strong>, <strong>Calendário</strong>, <strong>Planilha</strong> e <strong>Gantt</strong>.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Clique em qualquer um deles para trocar de visualização na hora.</p></li></ol><p class=\"editor-paragraph-block\"><strong>Dica:</strong> Quadro é ótimo para acompanhar progresso, Calendário para prazos e Gantt para planejar a linha do tempo.</p><h2 class=\"editor-heading-block\">Filtre e ajuste a exibição</h2><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Use o menu <strong>Filtros</strong> para focar em um recorte específico.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Use o menu <strong>Exibição</strong> para ajustar como a informação aparece no layout.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Montou a visão perfeita? Clique em <strong>Salvar visualização</strong> para reaproveitá-la.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">As visualizações salvas ficam na seção <strong>Visualizações</strong> da barra lateral.</p></li></ol>",
+    "description_stripped": "O Apollo oferece vários jeitos de olhar para o mesmo trabalho — escolha o que serve à pergunta que você quer responder. Alterne entre layouts  Na barra superior do projeto, repare nos ícones de layout: Lista , Quadro , Calendário , Planilha e Gantt .  Clique em qualquer um deles para trocar de visualização na hora.   Dica: Quadro é ótimo para acompanhar progresso, Calendário para prazos e Gantt para planejar a linha do tempo. Filtre e ajuste a exibição  Use o menu Filtros para focar em um recorte específico.  Use o menu Exibição para ajustar como a informação aparece no layout.  Montou a visão perfeita? Clique em Salvar visualização para reaproveitá-la.  As visualizações salvas ficam na seção Visualizações da barra lateral.",
+    "sort_order": 5000,
+    "state_id": 3,
+    "labels": [],
+    "priority": "none",
+    "project_id": 1,
+    "cycle_id": 2,
+    "module_ids": [
+      2
+    ]
+  },
+  {
+    "id": 6,
+    "name": "5. Use Ciclos para organizar o tempo 🗓️",
+    "sequence_id": 6,
+    "description_html": "<p class=\"editor-paragraph-block\">Um <strong>Ciclo</strong> é como um sprint: um período com começo e fim em que o time foca num conjunto de itens. Ele quebra o projeto em blocos gerenciáveis, com clareza do que fazer e até quando.</p><h2 class=\"editor-heading-block\">Crie um ciclo</h2><ol class=\"list-decimal pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Abra a seção <strong>Ciclos</strong> do projeto, na barra lateral.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Clique em <strong>Adicionar ciclo</strong> no canto superior direito.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Preencha os detalhes e defina as datas de início e fim.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Clique em <strong>Criar ciclo</strong> — pronto!</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\">Adicione itens existentes ao ciclo ou crie novos direto nele.</p></li></ol><p class=\"editor-paragraph-block\"><strong>Dica:</strong> pressione <strong>Q</strong> de qualquer lugar do projeto para criar um ciclo rapidamente.</p>",
+    "description_stripped": "Um Ciclo é como um sprint: um período com começo e fim em que o time foca num conjunto de itens. Ele quebra o projeto em blocos gerenciáveis, com clareza do que fazer e até quando. Crie um ciclo  Abra a seção Ciclos do projeto, na barra lateral.  Clique em Adicionar ciclo no canto superior direito.  Preencha os detalhes e defina as datas de início e fim.  Clique em Criar ciclo — pronto!  Adicione itens existentes ao ciclo ou crie novos direto nele.   Dica: pressione Q de qualquer lugar do projeto para criar um ciclo rapidamente.",
+    "sort_order": 6000,
+    "state_id": 1,
+    "labels": [
+      2
+    ],
+    "priority": "low",
+    "project_id": 1,
+    "cycle_id": 2,
+    "module_ids": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 7,
+    "name": "6. Personalize as configurações ⚙️",
+    "sequence_id": 7,
+    "description_html": "<p class=\"editor-paragraph-block\">Cada time trabalha de um jeito — ajuste o Apollo ao seu:</p><ul class=\"list-disc pl-7 space-y-(--list-spacing-y) tight\" data-tight=\"true\"><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\"><strong>Estados:</strong> nas Configurações do projeto, personalize as etapas do fluxo (ex.: Backlog, A fazer, Em andamento, Concluído).</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\"><strong>Etiquetas:</strong> crie etiquetas com cores para classificar os itens do seu jeito.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\"><strong>Estimativas:</strong> ative pontos ou tempo para dimensionar o esforço do time.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\"><strong>Automações:</strong> arquive itens concluídos e feche itens parados automaticamente.</p></li><li class=\"not-prose space-y-2\"><p class=\"editor-paragraph-block\"><strong>Aparência:</strong> no seu perfil, escolha o tema claro ou escuro e o idioma da interface.</p></li></ul><p class=\"editor-paragraph-block\"><strong>Dica:</strong> as configurações do <strong>workspace</strong> valem para todos; as do <strong>projeto</strong>, só para ele.</p>",
+    "description_stripped": "Cada time trabalha de um jeito — ajuste o Apollo ao seu:   Estados: nas Configurações do projeto, personalize as etapas do fluxo (ex.: Backlog, A fazer, Em andamento, Concluído).   Etiquetas: crie etiquetas com cores para classificar os itens do seu jeito.   Estimativas: ative pontos ou tempo para dimensionar o esforço do time.   Automações: arquive itens concluídos e feche itens parados automaticamente.   Aparência: no seu perfil, escolha o tema claro ou escuro e o idioma da interface.   Dica: as configurações do workspace valem para todos; as do projeto , só para ele.",
+    "sort_order": 7000,
+    "state_id": 1,
+    "labels": [],
+    "priority": "none",
+    "project_id": 1,
+    "cycle_id": 2,
+    "module_ids": [
+      2,
+      3
+    ]
+  }
+]
