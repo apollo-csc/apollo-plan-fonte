@@ -176,9 +176,20 @@ apollo_config_variables = [
         "category": "APOLLO",
         "is_encrypted": False,
     },
+    # APOLLO_WORKSPACE_SLUG removida em 31/ago/2026: era o slug fixo do sync de
+    # membership no login, aposentado por furo de isolamento no multi-workspace.
+    # Ver o cabeçalho de authentication/provider/oauth/apollo.py.
+    # Auto-login de demonstração (instância de vitrine embutida no site).
+    # Desligado por padrão; ver authentication/views/app/demo.py
     {
-        "key": "APOLLO_WORKSPACE_SLUG",
-        "value": os.environ.get("APOLLO_WORKSPACE_SLUG", ""),
+        "key": "ENABLE_DEMO_LOGIN",
+        "value": os.environ.get("ENABLE_DEMO_LOGIN", "0"),
+        "category": "APOLLO",
+        "is_encrypted": False,
+    },
+    {
+        "key": "DEMO_USER_EMAIL",
+        "value": os.environ.get("DEMO_USER_EMAIL", ""),
         "category": "APOLLO",
         "is_encrypted": False,
     },

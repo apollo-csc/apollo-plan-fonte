@@ -37,6 +37,8 @@ type Props = {
   searchParams: Partial<TProjectIssuesSearchParams>;
   handleOnSubmit: (data: ISearchIssueResponse[]) => Promise<void>;
   workspaceLevelToggle?: boolean;
+  // Apollo: abrir a busca já no workspace inteiro (relações entre projetos/setores)
+  defaultWorkspaceLevel?: boolean;
   shouldHideIssue?: (issue: ISearchIssueResponse) => boolean;
   selectedWorkItemIds?: string[];
   workItemSearchServiceCallback?: (params: TProjectIssuesSearchParams) => Promise<ISearchIssueResponse[]>;
@@ -55,6 +57,7 @@ export function ExistingIssuesListModal(props: Props) {
     searchParams,
     handleOnSubmit,
     workspaceLevelToggle = false,
+    defaultWorkspaceLevel = false,
     shouldHideIssue,
     selectedWorkItemIds,
     workItemSearchServiceCallback,
@@ -66,7 +69,7 @@ export function ExistingIssuesListModal(props: Props) {
   const [selectedIssues, setSelectedIssues] = useState<ISearchIssueResponse[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isWorkspaceLevel, setIsWorkspaceLevel] = useState(false);
+  const [isWorkspaceLevel, setIsWorkspaceLevel] = useState(defaultWorkspaceLevel);
   const { isMobile } = usePlatformOS();
   const debouncedSearchTerm: string = useDebounce(searchTerm, 500);
   const { baseTabIndex } = getTabIndex(undefined, isMobile);
@@ -192,7 +195,7 @@ export function ExistingIssuesListModal(props: Props) {
             </div>
           )}
           {workspaceLevelToggle && (
-            <Tooltip tooltipContent="Toggle workspace level search" isMobile={isMobile}>
+            <Tooltip tooltipContent="Alternar busca em todo o espaço de trabalho" isMobile={isMobile}>
               <div
                 className={`flex flex-shrink-0 cursor-pointer items-center gap-1 text-11 ${
                   isWorkspaceLevel ? "text-primary" : "text-secondary"
@@ -215,13 +218,13 @@ export function ExistingIssuesListModal(props: Props) {
           {/* TODO: Translate here */}
           {searchTerm !== "" && (
             <h5 className="mx-2 text-13 text-secondary">
-              Search results for{" "}
+              Resultados da busca por{" "}
               <span className="text-primary">
                 {'"'}
                 {searchTerm}
                 {'"'}
               </span>{" "}
-              in project:
+              no projeto:
             </h5>
           )}
 
