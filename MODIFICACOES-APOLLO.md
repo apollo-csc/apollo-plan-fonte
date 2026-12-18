@@ -1,6 +1,6 @@
 # Modificações da Apollo Solution em relação ao Plane CE v1.3.1
 
-Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `fd882c8c346d070a5fb27e2c0039d5c8db8ae939`.
+Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `5c665c8d03562f432e6606af4b2b6beb09786473`.
 Legenda: A = incluído, M = modificado, D = removido, R = renomeado.
 
 ```
@@ -55,6 +55,7 @@ M	apps/admin/components/authentication/gitea-config.tsx
 M	apps/admin/components/authentication/github-config.tsx
 M	apps/admin/components/authentication/gitlab-config.tsx
 M	apps/admin/components/authentication/google-config.tsx
+M	apps/admin/components/common/banner.tsx
 M	apps/admin/components/common/confirm-discard-modal.tsx
 M	apps/admin/components/common/copy-field.tsx
 M	apps/admin/components/common/header/core.ts
@@ -76,6 +77,22 @@ M	apps/admin/public/favicon/android-chrome-192x192.png
 M	apps/admin/public/favicon/android-chrome-512x512.png
 M	apps/admin/public/site.webmanifest.json
 M	apps/api/bin/docker-entrypoint-api.sh
+M	apps/api/plane/api/serializers/__init__.py
+M	apps/api/plane/api/serializers/cycle.py
+M	apps/api/plane/api/serializers/module.py
+M	apps/api/plane/api/serializers/project.py
+M	apps/api/plane/api/urls/__init__.py
+M	apps/api/plane/api/urls/cycle.py
+M	apps/api/plane/api/urls/module.py
+A	apps/api/plane/api/urls/page.py
+M	apps/api/plane/api/urls/project.py
+M	apps/api/plane/api/urls/work_item.py
+M	apps/api/plane/api/views/__init__.py
+M	apps/api/plane/api/views/cycle.py
+M	apps/api/plane/api/views/issue.py
+M	apps/api/plane/api/views/module.py
+A	apps/api/plane/api/views/page.py
+M	apps/api/plane/api/views/project.py
 A	apps/api/plane/app/serializers/scheduled_issue.py
 M	apps/api/plane/app/urls/issue.py
 M	apps/api/plane/app/views/__init__.py
@@ -94,6 +111,7 @@ A	apps/api/plane/authentication/views/space/apollo.py
 M	apps/api/plane/bgtasks/analytic_plot_export.py
 M	apps/api/plane/bgtasks/email_notification_task.py
 M	apps/api/plane/bgtasks/forgot_password_task.py
+M	apps/api/plane/bgtasks/issue_activities_task.py
 M	apps/api/plane/bgtasks/magic_link_code_task.py
 M	apps/api/plane/bgtasks/project_add_user_email_task.py
 M	apps/api/plane/bgtasks/project_invitation_task.py
@@ -145,6 +163,7 @@ A	apps/api/plane/static/logos/apollo-logo-dark.png
 A	apps/api/plane/static/logos/apollo-logo-white.png
 A	apps/api/plane/static/logos/apolloplan-lockup-branco.png
 A	apps/api/plane/static/logos/apolloplan-lockup.png
+A	apps/api/plane/tests/contract/api/test_issue_notifications.py
 A	apps/api/plane/utils/agendamento.py
 M	apps/api/plane/utils/instance_config_variables/core.py
 M	apps/api/plane/utils/telemetry.py

@@ -7,6 +7,7 @@ from .workspace import WorkspaceLiteSerializer
 from .project import (
     ProjectSerializer,
     ProjectLiteSerializer,
+    ProjectLiteListSerializer,
     ProjectCreateSerializer,
     ProjectUpdateSerializer,
 )
@@ -35,6 +36,7 @@ from .cycle import (
     CycleSerializer,
     CycleIssueSerializer,
     CycleLiteSerializer,
+    CycleLiteListSerializer,
     CycleIssueRequestSerializer,
     TransferCycleIssueRequestSerializer,
     CycleCreateSerializer,
@@ -44,6 +46,7 @@ from .module import (
     ModuleSerializer,
     ModuleIssueSerializer,
     ModuleLiteSerializer,
+    ModuleLiteListSerializer,
     ModuleIssueRequestSerializer,
     ModuleCreateSerializer,
     ModuleUpdateSerializer,
