@@ -1,0 +1,15 @@
+/* ApolloPlan. O azul padrao da Apollo (apollo-puro.css) e a cor de destaque
+   nas telas internas; vale acima da cor por sistema de 19/12. A cor do Plan fica so no login (apollo-login.css). */
+:root {
+  /* Só o fundo da capa do login, igual no claro e no escuro. Nunca em botão, link ou foco. */
+  --capa-fundo: #596700;
+}
+
+/* Capa padrão de quem não escolheu capa: degradê azul suave, derivado do royal #1638d6. */
+.apollo-capa-padrao {
+  background-image: linear-gradient(135deg, #dfe6ff 0%, #b4c3fa 55%, #8ea4ff 100%);
+}
+.dark .apollo-capa-padrao,
+[data-theme*="dark"] .apollo-capa-padrao {
+  background-image: linear-gradient(135deg, #16214d 0%, #1d2f7a 55%, #2b47ad 100%);
+}

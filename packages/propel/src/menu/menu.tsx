@@ -50,7 +50,7 @@ function MenuItem(props: TMenuItemProps) {
     <BaseMenu.Item
       disabled={disabled}
       className={cn(
-        "w-full cursor-pointer truncate rounded-sm px-1 py-1.5 text-left text-secondary outline-none select-none hover:bg-layer-1",
+        "w-full cursor-pointer truncate rounded-md px-2 py-1.5 text-left text-secondary outline-none select-none hover:bg-layer-transparent-hover focus-visible:outline-2 focus-visible:outline-accent-strong",
         {
           "text-placeholder": disabled,
         },
@@ -186,7 +186,7 @@ function Menu(props: TMenuProps) {
           <BaseMenu.Popup
             tabIndex={tabIndex}
             className={cn(
-              "my-1 min-w-[12rem] overflow-y-scroll rounded-md border-[0.5px] border-strong bg-surface-1 px-2 py-2.5 text-11 whitespace-nowrap shadow-raised-200 focus:outline-none",
+              "my-1 max-w-[calc(100vw-1rem)] min-w-[12rem] overflow-y-scroll rounded-lg border border-subtle-1 bg-surface-1 px-1.5 py-1.5 text-11 whitespace-nowrap shadow-raised-200 focus:outline-none",
               {
                 "max-h-60": maxHeight === "lg",
                 "max-h-48": maxHeight === "md",

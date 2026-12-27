@@ -88,7 +88,7 @@ export function Avatar(props: Props) {
         tabIndex={-1}
       >
         {src ? (
-          <img src={src} className={cn("h-full w-full", getBorderRadius(shape), className)} alt={name} />
+          <img src={src} className={cn("h-full w-full object-cover", getBorderRadius(shape), className)} alt={name} />
         ) : (
           <div
             className={cn(
@@ -98,8 +98,9 @@ export function Avatar(props: Props) {
               className
             )}
             style={{
-              backgroundColor: fallbackBackgroundColor ?? "#028375",
-              color: fallbackTextColor ?? "#ffffff",
+              // Par da base apollo-ui: o contraste de --destaque-texto sobre --destaque é garantido no claro e no escuro
+              backgroundColor: fallbackBackgroundColor ?? "var(--destaque)",
+              color: fallbackTextColor ?? "var(--destaque-texto)",
             }}
           >
             {name?.[0]?.toUpperCase() ?? fallbackText ?? "?"}

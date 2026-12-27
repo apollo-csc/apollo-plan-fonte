@@ -76,7 +76,7 @@ export const CommentCard = observer(function CommentCard(props: Props) {
             }
             height={30}
             width={30}
-            className="grid size-7 place-items-center rounded-full border-2 border-strong-1"
+            className="grid size-7 place-items-center rounded-full border-2 border-strong-1 object-cover"
           />
         ) : (
           <div

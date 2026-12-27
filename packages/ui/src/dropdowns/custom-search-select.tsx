@@ -146,7 +146,7 @@ export function CustomSearchSelect(props: ICustomSearchSelectProps) {
                 <Combobox.Options data-prevent-outside-click static>
                   <div
                     className={cn(
-                      "z-30 my-1 min-w-48 overflow-y-scroll rounded-md border-[0.5px] border-subtle-1 bg-surface-1 py-2.5 text-11 whitespace-nowrap focus:outline-none",
+                      "z-30 my-1 min-w-48 overflow-y-scroll rounded-lg border border-subtle-1 bg-surface-1 py-1.5 text-11 whitespace-nowrap shadow-raised-200 focus:outline-none",
                       optionsClassName
                     )}
                     ref={setPopperElement}
@@ -179,11 +179,12 @@ export function CustomSearchSelect(props: ICustomSearchSelectProps) {
                             <Combobox.Option
                               key={option.value}
                               value={option.value}
-                              className={({ active }) =>
+                              className={({ active, selected }) =>
                                 cn(
-                                  "flex w-full cursor-pointer items-center justify-between gap-2 truncate rounded-sm px-1 py-1.5 select-none",
+                                  "flex w-full cursor-pointer items-center justify-between gap-2 truncate rounded-md px-2 py-1.5 select-none",
                                   {
                                     "bg-layer-transparent-hover": active,
+                                    "bg-accent-subtle font-medium text-primary": selected,
                                     "cursor-not-allowed text-placeholder opacity-60": option.disabled,
                                   }
                                 )
@@ -196,7 +197,7 @@ export function CustomSearchSelect(props: ICustomSearchSelectProps) {
                               {({ selected }) => (
                                 <>
                                   <span className="flex-grow truncate">{option.content}</span>
-                                  {selected && <CheckIcon className="h-3.5 w-3.5 flex-shrink-0" />}
+                                  {selected && <CheckIcon className="h-3.5 w-3.5 flex-shrink-0 text-accent-primary" />}
                                   {option.tooltip && (
                                     <>
                                       {typeof option.tooltip === "string" ? (

@@ -47,7 +47,7 @@ export const CustomThemeSelector = observer(function CustomThemeSelector() {
     // Fallback to defaults
     return {
       theme: "custom",
-      primary: "#2FE68C",
+      primary: "#1638d6",
       background: "#202020",
       darkPalette: false,
     };

@@ -10,6 +10,7 @@
   "main": "tailwind.config.js",
   "exports": {
     "./index.css": "./index.css",
+    "./apollo-login.css": "./apollo-login.css",
     "./postcss.config.js": "./postcss.config.js"
   },
   "dependencies": {

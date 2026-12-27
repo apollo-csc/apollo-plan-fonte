@@ -54,7 +54,7 @@ export const ProfileActivity = observer(function ProfileActivity() {
                     name={activity.actor_detail?.display_name}
                     src={getFileURL(activity.actor_detail?.avatar_url)}
                     size="base"
-                    shape="square"
+                    shape="circle"
                   />
                   <div className="-mt-1 w-4/5 break-words">
                     <p className="inline text-13 text-secondary">

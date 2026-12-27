@@ -106,7 +106,7 @@ export const NoProjectsEmptyState = observer(function NoProjectsEmptyState() {
           </Link>
         ) : (
           <Link href={`/${workspaceSlug}/profile/${currentUser?.id}`}>
-            <span className="relative flex size-4 items-center justify-center rounded-full bg-[#028375] p-4 text-13 text-white capitalize">
+            <span className="relative flex size-4 items-center justify-center rounded-full bg-[var(--destaque)] p-4 text-13 text-[var(--destaque-texto)] capitalize">
               {(currentUser?.email ?? currentUser?.display_name ?? "?")[0]}
             </span>
           </Link>

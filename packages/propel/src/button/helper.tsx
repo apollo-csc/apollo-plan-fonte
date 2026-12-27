@@ -8,7 +8,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none",
+  "inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors disabled:pointer-events-none",
   {
     variants: {
       variant: {
@@ -19,7 +19,7 @@ export const buttonVariants = cva(
         "error-outline":
           "border border-danger-strong bg-layer-2 text-danger-secondary hover:bg-danger-subtle active:bg-danger-subtle-hover disabled:border-subtle-1 disabled:bg-layer-2 disabled:text-disabled",
         secondary:
-          "border border-strong bg-layer-2 text-secondary shadow-raised-100 hover:bg-layer-2-hover active:bg-layer-2-active disabled:border-subtle-1 disabled:bg-layer-transparent disabled:text-disabled",
+          "border border-strong-1 bg-layer-2 text-primary shadow-raised-100 hover:bg-layer-2-hover active:bg-layer-2-active disabled:border-subtle-1 disabled:bg-layer-transparent disabled:text-disabled",
         tertiary:
           "bg-layer-3 text-secondary hover:bg-layer-3-hover active:bg-layer-3-active disabled:bg-layer-transparent disabled:text-disabled",
         ghost:
@@ -28,9 +28,9 @@ export const buttonVariants = cva(
       },
       size: {
         sm: "h-5 rounded-sm px-1.5 text-caption-md-medium",
-        base: "h-6 rounded-md px-2 text-body-xs-medium",
-        lg: "h-7 rounded-md px-2 text-body-xs-medium",
-        xl: "h-8 rounded-md px-2 text-body-sm-medium",
+        base: "h-7 rounded-lg px-2.5 text-body-xs-medium",
+        lg: "h-8 rounded-lg px-3 text-body-xs-medium",
+        xl: "h-10 rounded-lg px-4 text-body-sm-medium",
       },
     },
     defaultVariants: {

@@ -118,7 +118,7 @@ export const UserImageUploadModal = observer(function UserImageUploadModal(props
                   <img
                     src={image ? URL.createObjectURL(image) : value ? getFileURL(value) : ""}
                     alt="imagem"
-                    className="absolute top-0 left-0 h-full w-full rounded-md object-cover"
+                    className="absolute top-0 left-0 h-full w-full rounded-full object-cover"
                   />
                 </>
               ) : (

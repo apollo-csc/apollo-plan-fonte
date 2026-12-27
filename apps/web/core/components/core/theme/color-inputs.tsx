@@ -10,6 +10,17 @@ import { Controller } from "react-hook-form";
 // plane imports
 import type { IUserTheme } from "@plane/types";
 import { InputColorPicker } from "@plane/ui";
+import { getContrastRatio, hexToRgb } from "@plane/utils";
+
+/* A cor é livre: a letra do campo fica branca ou quase preta, a que der mais contraste sobre ela */
+const corDoTextoSobre = (cor: string | undefined): string => {
+  const hex = (cor ?? "").trim().replace(/^#([a-f\d])([a-f\d])([a-f\d])$/i, "#$1$1$2$2$3$3");
+  if (!/^#[a-f\d]{6}$/i.test(hex)) return "var(--txt-primary)";
+  const fundo = hexToRgb(hex);
+  const branco = getContrastRatio(fundo, { r: 255, g: 255, b: 255 });
+  const escuro = getContrastRatio(fundo, { r: 10, g: 10, b: 10 });
+  return branco >= escuro ? "#ffffff" : "#0a0a0a";
+};
 
 type Props = {
   control: Control<IUserTheme>;
@@ -52,7 +63,7 @@ export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(p
                 className="w-full placeholder:text-placeholder"
                 style={{
                   backgroundColor: value,
-                  color: "#ffffff",
+                  color: corDoTextoSobre(value),
                 }}
                 hasError={false}
               />
@@ -81,11 +92,11 @@ export const CustomThemeColorInputs = observer(function CustomThemeColorInputs(p
                 name="primary"
                 value={value}
                 onChange={(val) => handleValueChange(val, onChange)}
-                placeholder="#2FE68C"
+                placeholder="#1638d6"
                 className="w-full placeholder:text-placeholder"
                 style={{
                   backgroundColor: value,
-                  color: "#ffffff",
+                  color: corDoTextoSobre(value),
                 }}
                 hasError={false}
               />

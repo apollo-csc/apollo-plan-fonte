@@ -325,8 +325,8 @@ const EDITOR_PDF_LIST_STYLES: Styles = {
     borderColor: "#171717",
   },
   "div.input-checkbox.checked": {
-    backgroundColor: "#00783D",
-    borderColor: "#00783D",
+    backgroundColor: "#1638d6",
+    borderColor: "#1638d6",
   },
   "ul li[data-checked='true'] p": {
     color: "#a3a3a3",
@@ -383,8 +383,8 @@ export const EDITOR_PDF_DOCUMENT_STYLESHEET = StyleSheet.create({
   // mention block
   "[data-node-type='mention-block']": {
     margin: 0,
-    color: "#00783D",
-    backgroundColor: "#00783D33",
+    color: "#1638d6",
+    backgroundColor: "#1638d633",
     paddingHorizontal: convertRemToPixel(0.375),
   },
   // table

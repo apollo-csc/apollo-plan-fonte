@@ -32,8 +32,8 @@ function ProgressChart({ distribution, totalIssues, className = "", plotTitle = 
           {
             key: "current",
             label: `${plotTitle} atuais`,
-            strokeColor: "#2FE68C",
-            fill: "#2FE68C33",
+            strokeColor: "var(--txt-accent-primary)",
+            fill: "color-mix(in srgb, var(--txt-accent-primary) 20%, transparent)",
             fillOpacity: 1,
             showDot: true,
             smoothCurves: true,

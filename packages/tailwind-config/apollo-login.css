@@ -1,0 +1,170 @@
+/*
+ * Login em duas colunas, igual no web, no admin e no space (APOLLO-680).
+ * A capa ja traz logo, nome e frase. Para trocar: os 6 arquivos login/capa-*.webp.
+ * Ela aparece inteira (contain, nunca cover) e --capa-fundo preenche o resto.
+ */
+@import "./apollo-botao-apolloauth.css";
+
+:root {
+  --apolloauth-logo: url("./login/apolloauth-icone-branco.svg");
+}
+
+.apollo-login {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--bg-canvas);
+  color: var(--txt-primary);
+}
+
+/* Painel: igual no claro e no escuro */
+.apollo-login .alogin-painel {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 32px);
+  box-sizing: border-box;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--capa-fundo) center / contain no-repeat;
+  background-image: image-set(url("./login/capa-painel.webp") 1x, url("./login/capa-painel@2x.webp") 2x);
+}
+.apollo-login .alogin-coluna {
+  width: min(384px, 100%);
+  /* margin:auto centraliza sem cortar o topo quando o conteudo passa da tela */
+  margin: auto;
+}
+/* Admin e space: borda de campo em repouso com o contraste minimo de 3:1 */
+.apollo-login .alogin-coluna :is(input, div:has(> input)).border-subtle:not(:focus, :focus-within) {
+  border-color: var(--border-strong-1);
+}
+/* Admin e space: o logo ja esta no painel */
+.apollo-login .alogin-logo-coluna {
+  display: none;
+}
+
+/* Botao "Continuar com ApolloAuth": o logo vem da classe, some o icone do componente */
+.botao-apolloauth > div:first-child {
+  display: none;
+}
+.botao-apolloauth > span {
+  flex-grow: 0;
+  font-weight: inherit;
+}
+
+@media (max-width: 860px) {
+  .apollo-login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 160px auto;
+    gap: 0;
+  }
+  .apollo-login .alogin-painel {
+    position: static;
+    height: 160px;
+    background-position: left center;
+    background-image: image-set(url("./login/capa-faixa-larga.webp") 1x, url("./login/capa-faixa-larga@2x.webp") 2x);
+  }
+  .apollo-login .alogin-coluna {
+    margin: 0 auto;
+    padding: 28px 0 16px;
+  }
+}
+@media (max-width: 767.98px) {
+  .apollo-login .alogin-painel {
+    background-image: image-set(url("./login/capa-faixa.webp") 1x, url("./login/capa-faixa@2x.webp") 2x);
+  }
+}
+
+/* Login do Plan (previa de 23/12/2026): ApolloAuth no limao do Plan, "Continuar/Entrar" preto, links e foco verdes. */
+.apollo-login {
+  --botao-apolloauth-fundo: #c3dc4a;
+  --botao-apolloauth-fundo-hover: #b5cd45;
+  --botao-apolloauth-fundo-foco: #b5cd45;
+  --botao-apolloauth-fundo-active: #acc241;
+  --botao-apolloauth-texto: #0a0a0a;
+  --ring: #566610;
+  --txt-link-primary: #566610;
+  --txt-link-primary-hover: #3d4a0b;
+  --txt-accent-primary: #566610;
+  --txt-accent-secondary: #566610;
+  --border-accent-strong: #566610;
+}
+.dark .apollo-login {
+  --botao-apolloauth-fundo: #c3dc4a;
+  --botao-apolloauth-fundo-hover: #cae060;
+  --botao-apolloauth-fundo-foco: #cae060;
+  --botao-apolloauth-fundo-active: #d0e472;
+  --botao-apolloauth-texto: #0a0a0a;
+  --ring: #d6ec6e;
+  --txt-link-primary: #d6ec6e;
+  --txt-link-primary-hover: #e4f49a;
+  --txt-accent-primary: #d6ec6e;
+  --txt-accent-secondary: #d6ec6e;
+  --border-accent-strong: #d6ec6e;
+}
+.apollo-login .botao-apolloauth::before {
+  filter: brightness(0);
+}
+.apollo-login button[type="submit"]:not(:disabled) {
+  background: #0a0a0a;
+  border: 1px solid #0a0a0a;
+  color: #ffffff;
+}
+.apollo-login button[type="submit"]:not(:disabled):hover {
+  background: #262626;
+}
+.apollo-login button[type="submit"]:not(:disabled):active {
+  background: #3a3a3a;
+}
+/* No tema escuro o botao e branco com texto preto. */
+.dark .apollo-login button[type="submit"]:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0a0a0a;
+}
+.dark .apollo-login button[type="submit"]:not(:disabled):hover {
+  background: #e6e6e3;
+}
+.dark .apollo-login button[type="submit"]:not(:disabled):active {
+  background: #d4d4d1;
+}
+/* Desabilitado e carregando de "Continuar/Entrar", no web, no admin e no space.
+   Carregando = botao disabled com o indicador (Spinner, role="status") dentro: mantem as cores normais. */
+.apollo-login button[type="submit"]:disabled {
+  background: #4a4a48;
+  border: 1px solid #4a4a48;
+  color: #ffffff;
+}
+.dark .apollo-login button[type="submit"]:disabled {
+  background: #b5b5b2;
+  border-color: #b5b5b2;
+  color: #0a0a0a;
+}
+.apollo-login button[type="submit"]:disabled:has([role="status"]) {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ffffff;
+}
+.dark .apollo-login button[type="submit"]:disabled:has([role="status"]) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0a0a0a;
+}
+/* Indicador na cor do texto: o arco gira sobre a trilha da mesma cor, mais clara. */
+.apollo-login button[type="submit"] [role="status"] svg {
+  color: rgb(255 255 255 / 0.3);
+  fill: #ffffff;
+}
+.dark .apollo-login button[type="submit"] [role="status"] svg {
+  color: rgb(10 10 10 / 0.3);
+  fill: #0a0a0a;
+}
+/* Admin: titulo do login em cor de texto, como no web. */
+.apollo-login .text-h2-bold.text-accent-primary {
+  color: var(--txt-primary);
+}

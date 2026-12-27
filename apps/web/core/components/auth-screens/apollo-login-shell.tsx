@@ -7,29 +7,22 @@
 import React from "react";
 import { SOURCE_CODE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
-// Tela de login no padrão dos apps Apollo ("terminal emerald") — os mesmos
-// arquivos de arte/fonte do ApolloDesk e do ApolloCloud, copiados, não gerados.
-import ApolloPlanLockup from "@/app/assets/auth/apollo-login/apolloplan-lockup.png?url";
+import "@plane/tailwind-config/apollo-login.css";
 import "./apollo-login.css";
 
 /*
  * Casca compartilhada por todas as telas pré-login (entrar, criar conta,
- * esqueci/redefinir/definir senha): painel de arte à esquerda com o lockup e a
- * assinatura, conteúdo na metade direita.
- *
- * Todo o CSS é escopado em `.apollo-login`. Como a classe mora NESTE elemento
- * (que desmonta ao sair do login), o tema não vaza para o app — diferente do
- * Desk, que precisa marcar o <body> por ser CSS sobre um DOM alheio.
+ * esqueci/redefinir/definir senha): capa com logo e frase à esquerda e conteúdo à
+ * direita. Em tela estreita a capa vira uma faixa no alto.
+ * O CSS é escopado em `.apollo-login` e usa os tokens do tema do app.
  */
 export function ApolloLoginShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="apollo-login">
-      <aside className="alogin-painel" aria-hidden="true">
-        <img className="alogin-painel-lockup" src={ApolloPlanLockup} alt="" />
-        <p className="alogin-painel-frase">ApolloPlan — gestão inteligente dos projetos da sua empresa.</p>
+      <aside className="alogin-painel">
+        <p className="sr-only">ApolloPlan. Quem faz o quê, até quando.</p>
       </aside>
       <main className="alogin-coluna">
-        <img className="alogin-lockup-estreito" src={ApolloPlanLockup} alt="ApolloPlan" />
         <div className="alogin-conteudo">{children}</div>
       </main>
     </div>

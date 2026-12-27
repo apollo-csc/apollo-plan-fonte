@@ -333,7 +333,7 @@ export function InstanceSetupForm() {
                   href="https://apollosolution.com.br"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-500 hover:text-blue-600 flex-shrink-0 text-13 font-medium"
+                  className="text-link-primary hover:text-link-primary-hover flex-shrink-0 text-13 font-medium"
                 >
                   Saiba mais
                 </a>

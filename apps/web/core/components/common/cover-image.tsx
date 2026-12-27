@@ -6,7 +6,7 @@
 
 import { cn } from "@plane/utils";
 // helpers
-import { getCoverImageDisplayURL, DEFAULT_COVER_IMAGE_URL } from "@/helpers/cover-image.helper";
+import { getCoverImageDisplayURL } from "@/helpers/cover-image.helper";
 
 type TCoverImageProps = {
   /** The cover image URL - can be static, uploaded, or external */
@@ -17,7 +17,7 @@ type TCoverImageProps = {
   className?: string;
   /** Whether to show default image when src is null/undefined. If false, shows loading skeleton */
   showDefaultWhenEmpty?: boolean;
-  /** Custom fallback URL to use instead of DEFAULT_COVER_IMAGE_URL */
+  /** Image to show instead of the default gradient when there is no cover */
   fallbackUrl?: string;
 } & React.ComponentProps<"img">;
 
@@ -27,24 +27,20 @@ type TCoverImageProps = {
  * - Static images (local assets)
  * - Uploaded images (processed through getFileURL)
  * - External URLs
- * - Fallback to default cover image
+ * - Soft blue gradient when there is no custom cover
  */
 export function CoverImage(props: TCoverImageProps) {
-  const {
-    src,
-    alt = "Imagem de capa",
-    className,
-    showDefaultWhenEmpty = false,
-    fallbackUrl = DEFAULT_COVER_IMAGE_URL,
-    ...restProps
-  } = props;
+  const { src, alt = "Imagem de capa", className, showDefaultWhenEmpty = false, fallbackUrl, ...restProps } = props;
 
-  // Show loading skeleton when src is undefined/null and we don't want to show default
-  if (!src && !showDefaultWhenEmpty) {
-    return <div className={cn("animate-pulse bg-layer-2", className)} />;
+  // Apollo: sem capa personalizada, degradê azul suave. `undefined` sem showDefaultWhenEmpty ainda é carregamento.
+  if (!src && !fallbackUrl) {
+    if (src === undefined && !showDefaultWhenEmpty) {
+      return <div className={cn("animate-pulse bg-layer-2", className)} />;
+    }
+    return <div role="img" aria-label={alt} className={cn("apollo-capa-padrao", className)} />;
   }
 
-  const displayUrl = getCoverImageDisplayURL(src, fallbackUrl);
+  const displayUrl = getCoverImageDisplayURL(src, fallbackUrl ?? "");
 
   return <img src={displayUrl} alt={alt} className={cn("object-cover", className)} {...restProps} />;
 }

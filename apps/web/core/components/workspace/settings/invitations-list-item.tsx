@@ -121,16 +121,16 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
         }}
         onSubmit={handleRemoveInvitation}
       />
-      <div className="group flex h-full w-full items-center justify-between px-3 py-4 hover:bg-layer-transparent-hover">
-        <div className="flex items-center gap-x-4 gap-y-2">
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-sm bg-layer-3 p-4 text-tertiary capitalize">
+      <div className="group flex h-full w-full flex-wrap items-center justify-between gap-2 px-3 py-4 hover:bg-layer-transparent-hover">
+        <div className="flex min-w-0 items-center gap-x-4 gap-y-2">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-layer-3 p-4 text-tertiary capitalize">
             {(invitationDetails.email ?? "?")[0]}
           </span>
-          <div>
-            <h4 className="cursor-default text-body-xs-regular">{invitationDetails.email}</h4>
+          <div className="min-w-0">
+            <h4 className="cursor-default text-body-xs-regular break-all">{invitationDetails.email}</h4>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-11">
+        <div className="ml-auto flex items-center gap-2 text-11">
           <div className="flex items-center justify-center rounded-sm bg-label-yellow-bg-strong/20 px-2.5 py-1 text-center text-caption-sm-medium text-label-yellow-text">
             <p>{t("common.pending")}</p>
           </div>

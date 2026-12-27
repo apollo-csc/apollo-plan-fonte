@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import type { SyntheticEvent } from "react";
+import type { CSSProperties, SyntheticEvent } from "react";
 import { useCallback, useMemo } from "react";
 import { xor } from "lodash-es";
 import { observer } from "mobx-react";
@@ -196,9 +196,15 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
       {/* basic properties */}
       {/* state */}
       <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="state">
-        <div className="h-5" onFocus={handleEventPropagation} onClick={handleEventPropagation}>
+        <div
+          className="h-5"
+          style={{ "--estado": stateDetails?.color } as CSSProperties}
+          onFocus={handleEventPropagation}
+          onClick={handleEventPropagation}
+        >
           <StateDropdown
             buttonContainerClassName="truncate max-w-40"
+            buttonClassName="rounded-full border-transparent bg-[color-mix(in_srgb,var(--estado)_14%,transparent)]"
             value={issue.state_id}
             onChange={handleState}
             projectId={issue.project_id}
@@ -247,7 +253,9 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
             mergeDates
             buttonVariant={issue.start_date || issue.target_date ? "border-with-text" : "border-without-text"}
             buttonClassName={
-              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
+              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group)
+                ? "border-danger-strong bg-danger-subtle text-danger-primary"
+                : ""
             }
             clearIconClassName="text-primary!"
             disabled={isReadOnly}
@@ -297,7 +305,9 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
             icon={<DueDatePropertyIcon className="h-3 w-3 shrink-0" />}
             buttonVariant={issue.target_date ? "border-with-text" : "border-without-text"}
             buttonClassName={
-              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group) ? "text-danger-primary" : ""
+              shouldHighlightIssueDueDate(issue.target_date, stateDetails?.group)
+                ? "border-danger-strong bg-danger-subtle text-danger-primary"
+                : ""
             }
             clearIconClassName="text-primary!"
             optionsClassName="z-10"

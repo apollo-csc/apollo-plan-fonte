@@ -219,17 +219,17 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
             />
             <div className="absolute -bottom-6 left-6 flex items-end justify-between">
               <div className="flex gap-3">
-                <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-surface-2">
-                  <button type="button" onClick={() => setIsImageUploadModalOpen(true)}>
+                <div className="flex h-16 w-16 items-center justify-center rounded-full">
+                  <button type="button" className="rounded-full" onClick={() => setIsImageUploadModalOpen(true)}>
                     {!userAvatar || userAvatar === "" ? (
-                      <div className="h-16 w-16 rounded-md bg-layer-1 p-2">
+                      <div className="h-16 w-16 rounded-full bg-surface-1 p-1">
                         <CircleUserRound className="h-full w-full text-secondary" />
                       </div>
                     ) : (
-                      <div className="relative h-16 w-16 overflow-hidden">
+                      <div className="relative h-16 w-16 overflow-hidden rounded-full">
                         <img
                           src={getFileURL(userAvatar)}
-                          className="absolute top-0 left-0 h-full w-full rounded-lg object-cover"
+                          className="absolute top-0 left-0 h-full w-full rounded-full object-cover"
                           onClick={() => setIsImageUploadModalOpen(true)}
                           alt={currentUser?.display_name}
                           role="button"

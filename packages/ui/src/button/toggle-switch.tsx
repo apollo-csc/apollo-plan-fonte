@@ -42,7 +42,7 @@ function ToggleSwitch(props: IToggleSwitchProps) {
       <span
         aria-hidden="true"
         className={cn(
-          "inline-block h-5 w-5 transform self-center rounded-full bg-(--text-color-icon-on-color) ring-0 transition duration-200 ease-in-out",
+          "inline-block h-5 w-5 transform self-center rounded-full bg-(--txt-icon-on-color) ring-0 transition duration-200 ease-in-out",
           {
             "h-3 w-3 translate-x-3.5": size === "sm" && value,
             "h-3 w-3 translate-x-0.5": size === "sm" && !value,

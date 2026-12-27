@@ -71,38 +71,50 @@ const TOAST_DATA = {
   [TOAST_TYPE.SUCCESS]: {
     icon: <CheckIcon width={12} height={12} className="text-on-color" />,
     iconBgClassName: "bg-success-primary",
-    backgroundColorClassName: "!bg-surface-1",
-    borderColorClassName: "border-subtle",
+    backgroundColorClassName: "!bg-success-subtle",
+    borderColorClassName: "border-success-strong",
+    titleClassName: "text-success-primary",
+    messageClassName: "text-primary",
   },
   [TOAST_TYPE.ERROR]: {
     icon: <XIcon width={12} height={12} className="text-on-color" />,
     iconBgClassName: "bg-danger-primary",
-    backgroundColorClassName: "bg-surface-1",
-    borderColorClassName: "border-subtle",
+    backgroundColorClassName: "bg-danger-subtle",
+    borderColorClassName: "border-danger-strong",
+    titleClassName: "text-danger-primary",
+    messageClassName: "text-primary",
   },
   [TOAST_TYPE.WARNING]: {
     icon: <AlertTriangle width={12} height={12} className="text-on-color" />,
     iconBgClassName: "bg-warning-primary",
-    backgroundColorClassName: "bg-surface-1",
-    borderColorClassName: "border-subtle",
+    backgroundColorClassName: "bg-warning-subtle",
+    borderColorClassName: "border-warning-strong",
+    titleClassName: "text-warning-primary",
+    messageClassName: "text-primary",
   },
   [TOAST_TYPE.INFO]: {
     icon: <InfoIcon width={12} height={12} className="text-on-color" />,
     iconBgClassName: "bg-accent-primary",
     backgroundColorClassName: "bg-surface-1",
     borderColorClassName: "border-subtle",
+    titleClassName: "text-primary",
+    messageClassName: "text-tertiary",
   },
   [TOAST_TYPE.LOADING]: {
     icon: <CircularBarSpinner className="text-on-color" />,
     iconBgClassName: "bg-layer-2",
     backgroundColorClassName: "bg-surface-1",
     borderColorClassName: "border-subtle",
+    titleClassName: "text-primary",
+    messageClassName: "text-tertiary",
   },
   [TOAST_TYPE.LOADING_TOAST]: {
     icon: <CircularBarSpinner className="text-on-color" />,
     iconBgClassName: "bg-layer-2",
     backgroundColorClassName: "bg-surface-1",
     borderColorClassName: "border-subtle",
+    titleClassName: "text-primary",
+    messageClassName: "text-tertiary",
   },
 };
 
@@ -177,11 +189,11 @@ function ToastRender({ id, toast }: { id: React.Key; toast: BaseToast.Root.Toast
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <BaseToast.Title className="text-h6-medium text-primary">
+          <BaseToast.Title className={cn("text-h6-medium", data.titleClassName)}>
             {toastData.type === TOAST_TYPE.LOADING ? (toastData.title ?? "Carregando...") : toastData.title}
           </BaseToast.Title>
           {toastData.type !== TOAST_TYPE.LOADING && toastData.message && (
-            <BaseToast.Description className="text-body-xs-regular text-tertiary">
+            <BaseToast.Description className={cn("text-body-xs-regular", data.messageClassName)}>
               {toastData.message}
             </BaseToast.Description>
           )}
@@ -234,11 +246,11 @@ export function ToastStatic({ type, title, message, actionItems, theme = "light"
             )}
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <div className="text-h6-medium text-primary">
+            <div className={cn("text-h6-medium", data.titleClassName)}>
               {type === TOAST_TYPE.LOADING ? (title ?? "Carregando...") : title}
             </div>
             {type !== TOAST_TYPE.LOADING && message && (
-              <div className="text-body-xs-regular text-tertiary">{message}</div>
+              <div className={cn("text-body-xs-regular", data.messageClassName)}>{message}</div>
             )}
             {type !== TOAST_TYPE.LOADING && actionItems && <div className="flex items-center gap-2">{actionItems}</div>}
           </div>

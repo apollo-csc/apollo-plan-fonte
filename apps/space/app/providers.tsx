@@ -14,7 +14,7 @@ import { ToastProvider } from "@/lib/toast-provider";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider themes={["light", "dark"]} defaultTheme="dark" enableSystem>
+    <ThemeProvider attribute={["data-theme", "class"]} themes={["light", "dark"]} defaultTheme="dark" enableSystem>
       <StoreProvider>
         <AppProgressBar />
         <TranslationProvider>

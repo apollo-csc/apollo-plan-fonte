@@ -1,9 +1,10 @@
 # Modificações da Apollo Solution em relação ao Plane CE v1.3.1
 
-Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `740d72e4e478ff0d502e31d9f871bf07130e9f79`.
+Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `ed515a1439d3f0bb0ffef0e8d38e5c21005bb3dd`.
 Legenda: A = incluído, M = modificado, D = removido, R = renomeado.
 
 ```
+M	.prettierignore
 M	apps/admin/Dockerfile.admin
 M	apps/admin/app/(all)/(dashboard)/ai/form.tsx
 M	apps/admin/app/(all)/(dashboard)/ai/page.tsx
@@ -241,6 +242,8 @@ M	apps/space/components/issues/peek-overview/issue-activity.tsx
 M	apps/space/components/issues/peek-overview/issue-properties.tsx
 M	apps/space/components/issues/reactions/issue-vote-reactions.tsx
 M	apps/space/components/ui/not-found.tsx
+M	apps/space/components/views/auth.tsx
+M	apps/space/components/views/header.tsx
 M	apps/space/helpers/authentication.helper.tsx
 M	apps/space/helpers/date-time.helper.ts
 M	apps/space/hooks/oauth/core.tsx
@@ -314,6 +317,7 @@ M	apps/web/app/(all)/create-workspace/layout.tsx
 M	apps/web/app/(all)/create-workspace/page.tsx
 M	apps/web/app/(all)/invitations/layout.tsx
 M	apps/web/app/(all)/onboarding/layout.tsx
+M	apps/web/app/(all)/settings/profile/[profileTabId]/page.tsx
 M	apps/web/app/(all)/sign-up/layout.tsx
 M	apps/web/app/(all)/workspace-invitations/layout.tsx
 M	apps/web/app/(all)/workspace-invitations/page.tsx
@@ -322,7 +326,6 @@ A	apps/web/app/assets/auth/apollo-login-bg.webp
 A	apps/web/app/assets/auth/apollo-login/JetBrainsMono-Variable.woff2
 A	apps/web/app/assets/auth/apollo-login/VT323-Regular.woff2
 A	apps/web/app/assets/auth/apollo-login/aa-icone.png
-A	apps/web/app/assets/auth/apollo-login/apolloplan-lockup.png
 A	apps/web/app/assets/auth/apollo-login/login-bg.webp
 A	apps/web/app/assets/auth/apollo-login/login-panel.webp
 M	apps/web/app/assets/auth/background-pattern-dark.svg
@@ -495,10 +498,12 @@ M	apps/web/core/components/dropdowns/date.tsx
 M	apps/web/core/components/dropdowns/member/member-options.tsx
 M	apps/web/core/components/dropdowns/module/button-content.tsx
 M	apps/web/core/components/dropdowns/project/base.tsx
+M	apps/web/core/components/editor/lite-text/lite-toolbar.tsx
 M	apps/web/core/components/editor/lite-text/toolbar.tsx
 M	apps/web/core/components/editor/rich-text/description-input/root.tsx
 M	apps/web/core/components/editor/sticky-editor/color-palette.tsx
 M	apps/web/core/components/editor/sticky-editor/toolbar.tsx
+M	apps/web/core/components/empty-state/comic-box-button.tsx
 M	apps/web/core/components/estimates/create/stage-one.tsx
 M	apps/web/core/components/estimates/delete/modal.tsx
 M	apps/web/core/components/estimates/estimate-search.tsx
@@ -767,6 +772,7 @@ M	apps/web/core/components/project-states/state-delete-modal.tsx
 M	apps/web/core/components/project/archive-restore-modal.tsx
 M	apps/web/core/components/project/card.tsx
 M	apps/web/core/components/project/confirm-project-member-remove.tsx
+M	apps/web/core/components/project/create/common-attributes.tsx
 M	apps/web/core/components/project/create/header.tsx
 M	apps/web/core/components/project/delete-project-modal.tsx
 M	apps/web/core/components/project/dropdowns/filters/access.tsx
@@ -801,10 +807,13 @@ M	apps/web/core/components/rich-filters/filters-row.tsx
 M	apps/web/core/components/settings/profile/content/pages/activity/activity-list.tsx
 M	apps/web/core/components/settings/profile/content/pages/general/form.tsx
 M	apps/web/core/components/settings/profile/content/pages/preferences/language-and-timezone-list.tsx
+M	apps/web/core/components/settings/profile/modal.tsx
+M	apps/web/core/components/settings/profile/sidebar/header.tsx
 M	apps/web/core/components/settings/project/content/feature-control-item.tsx
 M	apps/web/core/components/settings/project/sidebar/header.tsx
 M	apps/web/core/components/settings/workspace/sidebar/header.tsx
 M	apps/web/core/components/sidebar/resizable-sidebar.tsx
+M	apps/web/core/components/sidebar/sidebar-navigation.tsx
 M	apps/web/core/components/sidebar/sidebar-wrapper.tsx
 M	apps/web/core/components/stickies/action-bar.tsx
 M	apps/web/core/components/stickies/modal/stickies.tsx
@@ -950,6 +959,7 @@ M	packages/editor/src/core/extensions/table/plugins/drag-handles/row/dropdown.ts
 M	packages/editor/src/core/extensions/table/plugins/insert-handlers/utils.ts
 M	packages/editor/src/core/helpers/file.ts
 M	packages/editor/src/core/hooks/use-title-editor.ts
+M	packages/editor/src/styles/variables.css
 M	packages/i18n/src/constants/language.ts
 D	packages/i18n/src/locales/cs/accessibility.ts
 D	packages/i18n/src/locales/cs/editor.ts
@@ -1027,15 +1037,20 @@ D	packages/i18n/src/locales/zh-TW/empty-state.ts
 D	packages/i18n/src/locales/zh-TW/translations.ts
 M	packages/i18n/src/store/index.ts
 M	packages/i18n/src/types/language.ts
+M	packages/propel/src/avatar/avatar.tsx
 M	packages/propel/src/banner/banner.tsx
+M	packages/propel/src/button/helper.tsx
 M	packages/propel/src/calendar/root.tsx
 M	packages/propel/src/charts/area-chart/root.tsx
 M	packages/propel/src/combobox/combobox.tsx
+M	packages/propel/src/context-menu/context-menu.tsx
+M	packages/propel/src/dialog/root.tsx
 M	packages/propel/src/emoji-icon-picker/emoji-picker.tsx
 M	packages/propel/src/emoji-icon-picker/emoji/emoji.tsx
 M	packages/propel/src/emoji-icon-picker/icon/icon-root.tsx
 M	packages/propel/src/emoji-reaction/emoji-reaction-picker.tsx
 M	packages/propel/src/emoji-reaction/emoji-reaction.tsx
+M	packages/propel/src/icon-button/helper.tsx
 M	packages/propel/src/icons/brand/plane-lockup.tsx
 M	packages/propel/src/icons/brand/plane-logo.tsx
 M	packages/propel/src/icons/brand/plane-wordmark.tsx
@@ -1043,10 +1058,26 @@ M	packages/propel/src/icons/cycle/helper.tsx
 M	packages/propel/src/icons/module/planned.tsx
 M	packages/propel/src/icons/sub-brand/plane-icon.tsx
 M	packages/propel/src/icons/workspace-icon.tsx
+M	packages/propel/src/input/input.tsx
+M	packages/propel/src/menu/menu.tsx
 M	packages/propel/src/skeleton/root.tsx
 M	packages/propel/src/spinners/circular-spinner.tsx
+M	packages/propel/src/switch/root.tsx
+M	packages/propel/src/table/core.tsx
 M	packages/propel/src/toast/toast.tsx
+A	packages/tailwind-config/apollo-botao-apolloauth.css
+A	packages/tailwind-config/apollo-login.css
+A	packages/tailwind-config/apollo-plan.css
+A	packages/tailwind-config/apollo-puro.css
 M	packages/tailwind-config/index.css
+A	packages/tailwind-config/login/apolloauth-icone-branco.svg
+A	packages/tailwind-config/login/capa-faixa-larga.webp
+A	packages/tailwind-config/login/capa-faixa-larga@2x.webp
+A	packages/tailwind-config/login/capa-faixa.webp
+A	packages/tailwind-config/login/capa-faixa@2x.webp
+A	packages/tailwind-config/login/capa-painel.webp
+A	packages/tailwind-config/login/capa-painel@2x.webp
+M	packages/tailwind-config/package.json
 M	packages/tailwind-config/variables.css
 M	packages/types/src/instance/auth.ts
 M	packages/types/src/instance/base.ts
@@ -1054,16 +1085,28 @@ M	packages/ui/src/auth-form/auth-confirm-password-input.tsx
 M	packages/ui/src/auth-form/auth-forgot-password.tsx
 M	packages/ui/src/auth-form/auth-form.tsx
 M	packages/ui/src/auth-form/auth-password-input.tsx
+M	packages/ui/src/avatar/avatar.tsx
+M	packages/ui/src/button/helper.tsx
+M	packages/ui/src/button/toggle-switch.tsx
 M	packages/ui/src/color-picker/color-picker.tsx
 M	packages/ui/src/dropdown/common/input-search.tsx
 M	packages/ui/src/dropdown/common/options.tsx
+M	packages/ui/src/dropdowns/context-menu/item.tsx
+M	packages/ui/src/dropdowns/context-menu/root.tsx
+M	packages/ui/src/dropdowns/custom-menu.tsx
 M	packages/ui/src/dropdowns/custom-search-select.tsx
+M	packages/ui/src/dropdowns/custom-select.tsx
+M	packages/ui/src/form-fields/input.tsx
 M	packages/ui/src/form-fields/password/helper.tsx
 M	packages/ui/src/form-fields/password/password-input.tsx
 M	packages/ui/src/form-fields/root.tsx
+M	packages/ui/src/form-fields/textarea.tsx
+M	packages/ui/src/header/header.tsx
 M	packages/ui/src/modals/alert-modal.tsx
+M	packages/ui/src/modals/modal-core.tsx
 M	packages/ui/src/oauth/oauth-options.tsx
 M	packages/ui/src/spinners/circular-spinner.tsx
+M	packages/ui/src/tables/table.tsx
 M	packages/utils/src/auth.ts
 M	packages/utils/src/datetime.ts
 M	packages/utils/src/editor/markdown-parser/custom-components-handler.ts

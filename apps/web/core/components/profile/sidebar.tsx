@@ -115,15 +115,15 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
               className="h-[110px] w-full"
               showDefaultWhenEmpty
             />
-            <div className="absolute -bottom-[26px] left-5 h-[52px] w-[52px] rounded-sm">
+            <div className="absolute -bottom-[26px] left-5 h-[52px] w-[52px] rounded-full">
               {userData?.avatar_url && userData?.avatar_url !== "" ? (
                 <img
                   src={getFileURL(userData?.avatar_url)}
                   alt={userData?.display_name}
-                  className="h-full w-full rounded-sm object-cover"
+                  className="h-full w-full rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-[52px] w-[52px] items-center justify-center rounded-sm bg-accent-primary text-on-color capitalize">
+                <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-accent-primary text-on-color capitalize">
                   {userData?.first_name?.[0]}
                 </div>
               )}
@@ -210,7 +210,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                                 <div
                                   className="h-1 rounded-sm"
                                   style={{
-                                    backgroundColor: "#2FE68C",
+                                    backgroundColor: "var(--txt-accent-primary)",
                                     width: `${(project.assigned_issues / totalIssues) * 100}%`,
                                   }}
                                 />
@@ -242,7 +242,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                               </div>
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <div className="h-2.5 w-2.5 rounded-xs bg-[#2FE68C]" />
+                                  <div className="h-2.5 w-2.5 rounded-xs bg-[var(--txt-accent-primary)]" />
                                   Atribuídos
                                 </div>
                                 <div className="font-medium">

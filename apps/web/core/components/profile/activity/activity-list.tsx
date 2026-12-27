@@ -52,7 +52,7 @@ export const ActivityList = observer(function ActivityList(props: Props) {
                           alt={activityItem.actor_detail.display_name}
                           height={30}
                           width={30}
-                          className="bg-gray-500 grid h-7 w-7 place-items-center rounded-full border-2 border-white text-white"
+                          className="bg-gray-500 grid h-7 w-7 place-items-center rounded-full border-2 border-white object-cover text-white"
                         />
                       ) : (
                         <div className="bg-gray-500 grid h-7 w-7 place-items-center rounded-full border-2 border-white text-white capitalize">

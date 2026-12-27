@@ -1,7 +1,29 @@
 @import "tailwindcss";
+/* Base do tema Apollo v0.8.4-provisoria (APOLLO-683): arquivos inteiros, sem editar.
+   A cor do ApolloPlan (limao) fica so em apollo-plan.css.
+   Fica em base para o foco dela nao vencer o dos componentes. */
+@import "./apollo-puro.css" layer(base);
+@import "./apollo-plan.css" layer(base);
 @import "./variables.css";
 @import "./animations.css";
 @source "../**/*.{ts,tsx}";
+
+/* Os arquivos da Geist sao entregues na publicacao, na pasta /fontes do web, fora
+   do repositorio; sem eles, entra a fonte do sistema. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fontes/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fontes/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 * {
   -webkit-text-size-adjust: 100%;
@@ -17,15 +39,34 @@ body {
   @apply font-body bg-canvas text-primary;
 }
 
+/* Foco visivel (14-acessibilidade.md): anel de 2px. Fora de @layer para vencer os
+   focus-visible:outline-none dos componentes. */
+:where(a, button, summary, select, [role="button"], [role="checkbox"], [role="switch"], [role="radio"]):focus-visible {
+  outline: 2px solid var(--txt-link-primary);
+  outline-offset: 2px;
+}
+:where(input, textarea, [role="tab"], [role="menuitem"], [role="option"]):focus-visible {
+  outline: 2px solid var(--txt-link-primary);
+  outline-offset: -1px;
+}
+
+/* O limao pede texto preto; vermelho, verde e laranja cheios seguem com branco. No
+   tema personalizado quem escolhe a cor do texto e o proprio app. */
+:root:not([data-theme="custom"])
+  :is(.bg-accent-primary, .bg-accent-primary\/80, .bg-accent-primary\/90, .bg-accent-primary + svg) {
+  --txt-on-color: var(--primary-foreground);
+  --txt-icon-on-color: var(--primary-foreground);
+}
+
 /* emoji icon picker */
 @utility conical-gradient {
   background: conic-gradient(
     from 180deg at 50% 50%,
     #ff6b00 0deg,
     #f7ae59 70.5deg,
-    #2FE68C 151.12deg,
+    var(--chart-2) 151.12deg,
     #05c3ff 213deg,
-    #18914f 289.87deg,
+    var(--primary) 289.87deg,
     #f6f172 329.25deg,
     #ff6b00 360deg
   );

@@ -42,15 +42,15 @@ function ProfileSettingsPage(props: Route.ComponentProps) {
     <>
       <PageHead title={`${t("profile.label")} - ${t("general_settings")}`} />
       <div className="relative size-full">
-        <div className="flex size-full">
+        <div className="flex size-full max-md:flex-col">
           <ProfileSettingsSidebarRoot
             activeTab={profileTabId as TProfileSettingsTabs}
-            className="w-[250px]"
+            className="w-[250px] max-md:h-[40%] max-md:w-full max-md:border-r-0 max-md:border-b max-md:border-b-subtle"
             updateActiveTab={(tab) => router.push(`/settings/profile/${tab}`)}
           />
           <ProfileSettingsContent
             activeTab={profileTabId as TProfileSettingsTabs}
-            className="mx-auto w-fit max-w-225 grow px-page-x py-20"
+            className="mx-auto w-fit max-w-225 grow px-page-x py-20 max-md:min-h-0 max-md:w-full max-md:flex-1 max-md:shrink max-md:px-0 max-md:py-4"
           />
         </div>
       </div>

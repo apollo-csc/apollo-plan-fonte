@@ -47,10 +47,10 @@ function Switch({ value, onChange, label, size = "sm", disabled, className }: IT
           // position + color by state
           value
             ? size === "sm"
-              ? "translate-x-3 bg-white"
+              ? "translate-x-3 bg-(--txt-icon-on-color)"
               : size === "md"
-                ? "translate-x-4 bg-white"
-                : "translate-x-5 bg-white"
+                ? "translate-x-4 bg-(--txt-icon-on-color)"
+                : "translate-x-5 bg-(--txt-icon-on-color)"
             : "translate-x-0.5 bg-surface-2",
           // disabled
           disabled && "cursor-not-allowed bg-surface-2"

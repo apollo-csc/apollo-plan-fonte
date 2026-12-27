@@ -109,7 +109,7 @@ export function Avatar(props: Props) {
       tabIndex={-1}
     >
       <AvatarPrimitive.Root className={cn("h-full w-full", getBorderRadius(shape), className)}>
-        <AvatarPrimitive.Image src={src} width="48" height="48" />
+        <AvatarPrimitive.Image src={src} width="48" height="48" className="h-full w-full object-cover" />
         <AvatarPrimitive.Fallback
           className={cn(sizeInfo.fontSize, "grid h-full w-full place-items-center", getBorderRadius(shape), className)}
           style={{

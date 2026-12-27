@@ -8,3 +8,6 @@ node_modules/
 out/
 pnpm-lock.yaml
 storybook-static/
+packages/tailwind-config/apollo-puro.css
+packages/tailwind-config/apollo-plan.css
+packages/tailwind-config/apollo-botao-apolloauth.css

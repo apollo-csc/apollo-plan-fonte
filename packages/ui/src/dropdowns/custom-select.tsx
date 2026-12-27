@@ -122,7 +122,7 @@ function CustomSelect(props: ICustomSelectProps) {
             <Combobox.Options data-prevent-outside-click>
               <div
                 className={cn(
-                  "z-30 my-1 min-w-48 overflow-y-scroll rounded-md border-[0.5px] border-subtle-1 bg-surface-1 px-2 py-2.5 text-11 whitespace-nowrap focus:outline-none",
+                  "z-30 my-1 min-w-48 overflow-y-scroll rounded-lg border border-subtle-1 bg-surface-1 px-1.5 py-1.5 text-11 whitespace-nowrap shadow-raised-200 focus:outline-none",
                   optionsClassName
                 )}
                 ref={setPopperElement}
@@ -164,11 +164,12 @@ function Option(props: ICustomSelectItemProps) {
   return (
     <Combobox.Option
       value={value}
-      className={({ active }) =>
+      className={({ active, selected }) =>
         cn(
-          "flex cursor-pointer items-center justify-between gap-2 truncate rounded-sm px-1 py-1.5 text-secondary select-none",
+          "flex cursor-pointer items-center justify-between gap-2 truncate rounded-md px-2 py-1.5 text-secondary select-none",
           {
             "bg-layer-transparent-hover": active,
+            "bg-accent-subtle font-medium text-primary": selected,
           },
           className
         )
@@ -178,7 +179,7 @@ function Option(props: ICustomSelectItemProps) {
       {({ selected }) => (
         <div className="flex w-full items-center justify-between gap-2">
           {children}
-          {selected && <CheckIcon className="h-3.5 w-3.5 flex-shrink-0" />}
+          {selected && <CheckIcon className="h-3.5 w-3.5 flex-shrink-0 text-accent-primary" />}
         </div>
       )}
     </Combobox.Option>

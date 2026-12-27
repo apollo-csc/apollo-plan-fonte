@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Links, Meta, Outlet, Scripts } from "react-router";
@@ -28,10 +29,7 @@ import { LogoSpinner } from "@/components/common/logo-spinner";
 import { CustomErrorComponent } from "./error";
 import { AppProvider } from "./provider";
 // fonts
-import "@fontsource-variable/inter";
-import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "@fontsource/material-symbols-rounded";
-import "@fontsource/ibm-plex-mono";
 
 const APP_TITLE = "ApolloPlan | Gestão inteligente";
 
@@ -45,14 +43,21 @@ export const links: LinksFunction = () => [
   { rel: "apple-touch-icon", sizes: "512x512", href: icon512 },
   { rel: "manifest", href: "/manifest.json" },
   { rel: "stylesheet", href: globalStyles },
-  {
-    rel: "preload",
-    href: interVariableWoff2,
-    as: "font",
-    type: "font/woff2",
-    crossOrigin: "anonymous",
-  },
 ];
+
+// A base do tema Apollo marca o escuro com a classe "dark"; o Plan usa data-theme,
+// que tambem tem "dark-contrast". O script evita o piscar antes do React carregar.
+const DARK_CLASS_SCRIPT = `document.documentElement.classList.toggle("dark",(document.documentElement.getAttribute("data-theme")||"").includes("dark"))`;
+
+function ApolloDarkClass() {
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", !!resolvedTheme?.includes("dark"));
+  }, [resolvedTheme]);
+
+  return <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: DARK_CLASS_SCRIPT }} />;
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const isSessionRecorderEnabled = parseInt(process.env.VITE_ENABLE_SESSION_RECORDER || "0");
@@ -62,7 +67,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0F0F0F" />
+        <meta name="theme-color" content="#FFFFFF" />
         {/* Meta info for PWA */}
         <meta name="application-name" content="Apollo" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -77,6 +82,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div id="context-menu-portal" />
         <div id="editor-portal" />
         <ThemeProvider themes={["light", "dark", "light-contrast", "dark-contrast", "custom"]} defaultTheme="dark">
+          <ApolloDarkClass />
           {children}
         </ThemeProvider>
         <Scripts />

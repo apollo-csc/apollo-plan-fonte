@@ -12,7 +12,6 @@ import { OAuthOptions } from "@plane/ui";
 // components
 import { ApolloLoginRodape } from "@/components/auth-screens/apollo-login-shell";
 // assets
-import ApolloAuthIcone from "@/app/assets/auth/apollo-login/aa-icone.png?url";
 // helpers
 import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
 import {
@@ -155,8 +154,7 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
               ou continue com
             </div>
           )}
-          <button type="button" className="alogin-btn-sso" onClick={apolloOption.onClick}>
-            <img src={ApolloAuthIcone} alt="" />
+          <button type="button" className="botao-apolloauth text-14" onClick={apolloOption.onClick}>
             Continuar com ApolloAuth
           </button>
         </>

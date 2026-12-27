@@ -28,7 +28,7 @@ export const InstanceFailureView = observer(function InstanceFailureView() {
         <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">
           <div className="relative flex flex-col items-center justify-center space-y-4">
             <img src={instanceImage} alt="Ilustração de falha da instância" />
-            <h3 className="text-center text-20 font-medium text-on-color">
+            <h3 className="text-center text-20 font-medium text-primary">
               Não foi possível obter os detalhes da instância.
             </h3>
             <p className="text-center text-14 font-medium">

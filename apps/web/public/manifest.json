@@ -19,8 +19,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#2FE68C",
-  "background_color": "#0F0F0F",
+  "theme_color": "#C3DC4A",
+  "background_color": "#FFFFFF",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait"

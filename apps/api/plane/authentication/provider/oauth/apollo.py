@@ -35,21 +35,7 @@ class ApolloOIDCProvider(OauthAdapter):
     scope = "openid email profile groups"
 
     def __init__(self, request, code=None, state=None, callback=None):
-        (# ---------------------------------------------------------------------------
-# 31/ago/2026 — o sync de membership por SLUG FIXO foi REMOVIDO.
-#
-# Ele nasceu na era "uma instancia de Plane por empresa": a cada login SSO,
-# inseria o usuario no workspace de APOLLO_WORKSPACE_SLUG com a role da claim.
-# Na instancia central multi-workspace (frente #103) isso vira furo de
-# isolamento — em 26/ago um gestor de cliente apareceu como member do workspace
-# `apollo` no primeiro login. A mitigacao foi esvaziar o valor; a correcao e
-# esta: quem associa pessoa a workspace e o provisionador
-# (apollo-auth/deploy/provisionar.py), que sabe a empresa de cada um. Sync de
-# login e redundante e perigoso aqui.
-#
-# A variavel APOLLO_WORKSPACE_SLUG tambem saiu da instance configuration para
-# ninguem repor o valor sem querer.
-# ---------------------------------------------------------------------------
+        (
 APOLLO_ISSUER_URL, APOLLO_CLIENT_ID, APOLLO_CLIENT_SECRET) = get_configuration_value(
             [
                 {
@@ -215,10 +201,7 @@ APOLLO_ISSUER_URL, APOLLO_CLIENT_ID, APOLLO_CLIENT_SECRET) = get_configuration_v
                 error_message="APOLLO_OAUTH_PROVIDER_ERROR: No email found in id_token",
             )
 
-        # As claims `role`/`groups` seguem sendo emitidas pelo IdP, mas o login
-        # NAO escreve mais membership: quem associa pessoa a workspace e o
-        # provisionador (apollo-auth/deploy/provisionar.py). Ver o cabecalho do
-        # arquivo sobre por que o sync por slug fixo foi aposentado.
+        # O login nao escreve membership.
         self._apollo_role = claims.get("role")
         self._apollo_groups = claims.get("groups", [])
 

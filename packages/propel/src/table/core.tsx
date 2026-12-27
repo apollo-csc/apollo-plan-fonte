@@ -48,7 +48,16 @@ const TableRow = React.forwardRef(function TableRow(
   { className, ...props }: React.ComponentPropsWithoutRef<"tr">,
   ref: React.ForwardedRef<React.ComponentRef<"tr">>
 ) {
-  return <tr ref={ref} className={cn("transition-colors data-[state=selected]:bg-surface-1", className)} {...props} />;
+  return (
+    <tr
+      ref={ref}
+      className={cn(
+        "transition-colors hover:bg-layer-transparent-hover data-[state=selected]:bg-accent-subtle",
+        className
+      )}
+      {...props}
+    />
+  );
 });
 TableRow.displayName = "TableRow";
 

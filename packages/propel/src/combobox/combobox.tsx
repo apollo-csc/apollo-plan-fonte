@@ -174,7 +174,10 @@ function ComboboxOptions({
     <BaseCombobox.Portal>
       <BaseCombobox.Positioner sideOffset={8} className={positionerClassName}>
         <BaseCombobox.Popup
-          className={cn("shadow-lg rounded-md border border-subtle bg-surface-1 p-1", className)}
+          className={cn(
+            "max-w-[calc(100vw-1rem)] rounded-lg border border-subtle-1 bg-surface-1 p-1 shadow-raised-200",
+            className
+          )}
           data-prevent-outside-click={dataPreventOutsideClick}
         >
           <div className="flex flex-col gap-1">
@@ -219,7 +222,10 @@ function ComboboxOption({ value, children, disabled, className }: ComboboxOption
     <BaseCombobox.Item
       value={value}
       disabled={disabled}
-      className={cn("cursor-pointer rounded-sm px-2 py-1.5 text-13 transition-colors outline-none", className)}
+      className={cn(
+        "cursor-pointer rounded-md px-2 py-1.5 text-13 transition-colors outline-none data-[highlighted]:bg-layer-transparent-hover data-[selected]:bg-accent-subtle data-[selected]:font-medium",
+        className
+      )}
     >
       {children}
     </BaseCombobox.Item>

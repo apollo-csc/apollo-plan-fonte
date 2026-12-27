@@ -39,9 +39,10 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
   const getSidebarMenuItems = () => (
     <Menu.Items
       className={cn(
-        "shadow-lg absolute left-0 z-20 mt-1.5 flex w-52 flex-col divide-y divide-subtle rounded-md border border-subtle bg-surface-1 px-1 py-2 text-11 outline-none",
+        "shadow-lg absolute z-20 mt-1.5 flex w-52 flex-col divide-y divide-subtle rounded-md border border-subtle bg-surface-1 px-1 py-2 text-11 outline-none",
         {
           "left-4": isSidebarCollapsed,
+          "right-0": !isSidebarCollapsed,
         }
       )}
     >
@@ -81,7 +82,7 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
   }, [csrfToken]);
 
   return (
-    <div className="flex max-h-header items-center gap-x-5 gap-y-2 border-b border-subtle px-4 py-2.5">
+    <div className="flex min-h-header items-center gap-x-5 gap-y-2 border-b border-subtle px-4 py-2.5">
       <div className="h-full w-full truncate">
         <div
           className={`flex flex-grow items-center gap-x-2 truncate rounded-sm ${
@@ -114,8 +115,10 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
           </Menu>
 
           {!isSidebarCollapsed && (
-            <div className="flex w-full gap-2">
-              <h4 className="grow truncate text-body-md-medium text-primary">Administração da instância</h4>
+            <div className="flex min-w-0 flex-1 gap-2">
+              <h4 className="grow text-body-md-medium break-words whitespace-normal text-primary">
+                Administração da instância
+              </h4>
             </div>
           )}
         </div>
@@ -128,7 +131,7 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
               name={currentUser.display_name}
               src={getFileURL(currentUser.avatar_url)}
               size={24}
-              shape="square"
+              shape="circle"
               className="!text-body-sm-medium"
             />
           </Menu.Button>

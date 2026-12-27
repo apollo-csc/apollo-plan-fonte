@@ -49,6 +49,7 @@ function LeftItem(props: HeaderProps) {
     <div
       className={cn(
         "flex max-w-[80%] flex-grow flex-wrap items-center gap-2 overflow-ellipsis whitespace-nowrap",
+        "min-w-0",
         props.className
       )}
     >
@@ -63,7 +64,7 @@ function RightItem(props: HeaderProps) {
   return (
     <div
       className={cn(
-        "flex w-auto items-center justify-end gap-2",
+        "flex w-auto shrink-0 items-center justify-end gap-2",
         {
           "items-baseline": variant === EHeaderVariant.TERNARY,
         },

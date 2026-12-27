@@ -212,7 +212,7 @@ function ContextMenuWithoutPortal(props: ContextMenuProps) {
     >
       <div
         ref={contextMenuRef}
-        className="vertical-scrollbar fixed scrollbar-sm max-h-72 min-w-[12rem] overflow-y-scroll rounded-md border-[0.5px] border-subtle-1 bg-surface-1 px-2 py-2.5"
+        className="vertical-scrollbar fixed scrollbar-sm max-h-72 max-w-[calc(100vw-1rem)] min-w-[12rem] overflow-y-scroll rounded-lg border border-subtle-1 bg-surface-1 px-1.5 py-1.5 shadow-raised-200"
         style={{
           top: position.y,
           left: position.x,

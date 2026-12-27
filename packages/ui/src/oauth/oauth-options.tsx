@@ -48,7 +48,10 @@ export function OAuthOptions(props: OAuthOptionsProps) {
             icon={option.icon}
             onClick={option.onClick}
             compact={compact}
-            className="transition-all duration-300 ease-in-out"
+            className={cn(
+              "transition-all duration-300 ease-in-out",
+              option.id === "apollo" && "botao-apolloauth text-14"
+            )}
           />
         ))}
       </div>

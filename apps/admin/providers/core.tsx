@@ -24,7 +24,7 @@ const DEFAULT_SWR_CONFIG = {
 
 export function CoreProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider themes={["light", "dark"]} defaultTheme="dark" enableSystem>
+    <ThemeProvider attribute={["data-theme", "class"]} themes={["light", "dark"]} defaultTheme="dark" enableSystem>
       <AppProgressBar />
       <ToastWithTheme />
       <SWRConfig value={DEFAULT_SWR_CONFIG}>

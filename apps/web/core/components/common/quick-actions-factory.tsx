@@ -66,6 +66,7 @@ export const useQuickActionsFactory = () => {
       key: "delete",
       title: t("delete"),
       icon: Trash2,
+      className: "text-danger-primary",
       action: handler,
       shouldRender,
     }),

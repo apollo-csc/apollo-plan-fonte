@@ -70,7 +70,7 @@ export const UserAvatar = observer(function UserAvatar() {
                 <Avatar
                   name={currentUser?.display_name}
                   src={getFileURL(currentUser?.avatar_url)}
-                  shape="square"
+                  shape="circle"
                   size="sm"
                   showTooltip={false}
                 />
