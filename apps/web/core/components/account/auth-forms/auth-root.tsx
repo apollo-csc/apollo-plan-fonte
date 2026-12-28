@@ -10,7 +10,6 @@ import { useSearchParams } from "next/navigation";
 // plane imports
 import { OAuthOptions } from "@plane/ui";
 // components
-import { ApolloLoginRodape } from "@/components/auth-screens/apollo-login-shell";
 // assets
 // helpers
 import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
@@ -164,7 +163,6 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
           <OAuthOptions options={otherOAuthOptions} compact={authStep === EAuthSteps.PASSWORD} showDivider={false} />
         </div>
       )}
-      <ApolloLoginRodape />
     </AuthContainer>
   );
 });

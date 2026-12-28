@@ -235,6 +235,7 @@ export default {
   source_code_agpl: "Source code (AGPL license)",
   login_free_software_notice: "ApolloPlan is free software:",
   login_source_code_link: "source code (AGPL-3.0)",
+  terms_privacy_notice: "By using ApolloPlan, you agree to the Terms of Use and the Privacy Policy.",
   whats_new: "What's new?",
   version: "Version",
   we_are_having_trouble_fetching_the_updates: "We are having trouble fetching the updates.",

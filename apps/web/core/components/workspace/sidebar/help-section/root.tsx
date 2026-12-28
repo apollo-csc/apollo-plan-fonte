@@ -26,6 +26,13 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
   // states
   const [isNeedHelpOpen, setIsNeedHelpOpen] = useState(false);
 
+  // APOLLO-687: o CustomMenu cancela a ação padrão de todo clique interno, então um <a href> solto
+  // não navega. O link abre por window.open, como o item "Código-fonte" do menu.
+  const abrirCodigoFonte = (e: React.MouseEvent | React.KeyboardEvent) => {
+    e.preventDefault();
+    window.open(SOURCE_CODE_URL, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <>
       <CustomMenu
@@ -43,6 +50,8 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
         onMenuClose={() => setIsNeedHelpOpen(false)}
         placement="bottom-end"
         maxHeight="lg"
+        // APOLLO-687: mais altura só neste menu, para os avisos do fim não ficarem cortados.
+        optionsClassName="max-h-[min(24rem,80vh)]!"
         closeOnSelect
       >
         <CustomMenu.MenuItem onClick={() => window.open("https://apollosolution.com.br", "_blank")}>
@@ -79,6 +88,33 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
         {/* Apollo: white-label — "O que há de novo?" (changelog do fornecedor) e "Forum" removidos */}
         <div className="mt-1 border-t border-subtle px-1 pt-2 text-11 text-secondary">
           <PlaneVersionNumber />
+        </div>
+        {/* APOLLO-687: avisos que saíram da tela de entrada. O link do código-fonte (AGPL-3.0, seção 13)
+            segue aqui e no item acima, para todo usuário logado. */}
+        <div
+          className="mt-2 max-w-52 space-y-1 border-t border-subtle px-1 pt-2 text-11 whitespace-normal text-secondary"
+          data-testid="apollo-avisos-ajuda"
+        >
+          <p>{t("terms_privacy_notice")}</p>
+          {SOURCE_CODE_URL && (
+            <p>
+              {t("login_free_software_notice")}{" "}
+              <a
+                href={SOURCE_CODE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link-primary underline"
+                onClick={abrirCodigoFonte}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter") return;
+                  e.stopPropagation();
+                  abrirCodigoFonte(e);
+                }}
+              >
+                {t("login_source_code_link")}
+              </a>
+            </p>
+          )}
         </div>
       </CustomMenu>
     </>

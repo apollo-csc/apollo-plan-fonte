@@ -79,6 +79,7 @@ export const SidebarQuickActions = observer(function SidebarQuickActions() {
       />
       <div className="flex cursor-pointer items-center justify-between gap-2">
         <SidebarAddButton
+          variant="primary"
           label={
             <>
               <AddWorkItemIcon className="size-4" />

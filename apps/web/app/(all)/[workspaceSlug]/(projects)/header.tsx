@@ -41,7 +41,8 @@ export const WorkspaceDashboardHeader = observer(function WorkspaceDashboardHead
             variant="secondary"
             size="lg"
             onClick={() => toggleWidgetSettings(true)}
-            className="my-auto mb-0"
+            // APOLLO-687: preto no tema claro e branco no escuro, com texto e ícone na cor inversa.
+            className="my-auto mb-0 border-transparent! bg-[var(--secondary)]! text-[color:var(--secondary-foreground)]! shadow-none hover:opacity-90 active:opacity-80"
             prependIcon={<Shapes />}
           >
             <div className="hidden sm:hidden md:block">{t("home.manage_widgets")}</div>

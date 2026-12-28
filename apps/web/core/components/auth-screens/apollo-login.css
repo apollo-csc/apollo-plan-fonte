@@ -106,19 +106,3 @@
   height: 1px;
   background: var(--border-subtle);
 }
-.apollo-login .alogin-legal,
-.apollo-login .alogin-assinatura,
-.apollo-login .alogin-fonte {
-  margin: 24px 0 0;
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--txt-secondary);
-  text-align: center;
-}
-.apollo-login .alogin-fonte {
-  margin-top: 4px;
-}
-.apollo-login .alogin-fonte a {
-  color: var(--txt-link-primary);
-  text-decoration: underline;
-}

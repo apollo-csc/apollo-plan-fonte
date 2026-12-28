@@ -77,12 +77,39 @@ test("menu de ajuda: item do código-fonte em nova aba, só com URL", () => {
   assert.match(help, /t\("source_code_agpl"\)/);
 });
 
-test("tela de entrada: aviso no rodapé com link em nova aba, só com URL", () => {
+test("tela de entrada: sem o bloco de avisos abaixo do ApolloAuth (APOLLO-687)", () => {
   const shell = read("apps/web/core/components/auth-screens/apollo-login-shell.tsx");
-  assert.match(shell, /\{SOURCE_CODE_URL && \(/);
-  assert.match(shell, /href=\{SOURCE_CODE_URL\} target="_blank" rel="noopener noreferrer"/);
-  assert.match(shell, /t\("login_free_software_notice"\)/);
-  assert.match(shell, /t\("login_source_code_link"\)/);
-  // o rodapé é usado pela tela de entrada
-  assert.match(read("apps/web/core/components/account/auth-forms/auth-root.tsx"), /<ApolloLoginRodape \/>/);
+  assert.doesNotMatch(shell, /ApolloLoginRodape|alogin-legal|alogin-assinatura|alogin-fonte/);
+  assert.doesNotMatch(read("apps/web/core/components/account/auth-forms/auth-root.tsx"), /ApolloLoginRodape/);
+  const css = read("apps/web/core/components/auth-screens/apollo-login.css");
+  assert.doesNotMatch(css, /alogin-(legal|assinatura|fonte)/);
+});
+
+test("menu de ajuda: avisos que saíram da tela de entrada, com o link do código-fonte", () => {
+  const help = read("apps/web/core/components/workspace/sidebar/help-section/root.tsx");
+  assert.match(help, /data-testid="apollo-avisos-ajuda"/);
+  assert.match(help, /t\("terms_privacy_notice"\)/);
+  assert.match(help, /t\("login_free_software_notice"\)/);
+  assert.match(help, /href=\{SOURCE_CODE_URL\}\s+target="_blank"\s+rel="noopener noreferrer"/);
+  assert.match(help, /t\("login_source_code_link"\)/);
+  const pt = read("packages/i18n/src/locales/pt-BR/translations.ts");
+  assert.match(pt, /terms_privacy_notice: "Ao usar o ApolloPlan, você concorda com os Termos de Uso e a Política/);
+  assert.match(read("packages/i18n/src/locales/en/translations.ts"), /\bterms_privacy_notice: "/);
+});
+
+test("menu de ajuda: o link dos avisos abre por window.open, porque o menu cancela o clique", () => {
+  const help = read("apps/web/core/components/workspace/sidebar/help-section/root.tsx");
+  // o menu cancela a ação padrão de todo clique interno; se isso mudar, este teste avisa
+  const menu = read("packages/ui/src/dropdowns/custom-menu.tsx");
+  assert.match(menu, /onClick=\{\(e\) => \{\s+e\.stopPropagation\(\);\s+e\.preventDefault\(\);\s+handleOnClick\(\);/);
+  const abrir = help.match(/const abrirCodigoFonte = [^{]+\{([\s\S]*?)\n {2}\};/);
+  assert.ok(abrir, "falta a função abrirCodigoFonte");
+  assert.match(abrir?.[1] ?? "", /e\.preventDefault\(\);/);
+  assert.match(abrir?.[1] ?? "", /window\.open\(SOURCE_CODE_URL, "_blank", "noopener,noreferrer"\)/);
+  const link = help.match(/<a\s+href=\{SOURCE_CODE_URL\}[\s\S]*?<\/a>/);
+  assert.ok(link, "falta o link dos avisos");
+  assert.match(link?.[0] ?? "", /onClick=\{abrirCodigoFonte\}/);
+  assert.match(link?.[0] ?? "", /onKeyDown=/);
+  // altura maior só neste menu, para os avisos do fim caberem
+  assert.match(help, /optionsClassName="max-h-\[min\(24rem,80vh\)\]!"/);
 });

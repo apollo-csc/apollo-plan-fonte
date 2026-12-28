@@ -408,6 +408,7 @@ export default {
   source_code_agpl: "Código-fonte (licença AGPL)",
   login_free_software_notice: "ApolloPlan é software livre:",
   login_source_code_link: "código-fonte (AGPL-3.0)",
+  terms_privacy_notice: "Ao usar o ApolloPlan, você concorda com os Termos de Uso e a Política de Privacidade.",
   whats_new: "O que há de novo?",
   version: "Versão",
   we_are_having_trouble_fetching_the_updates: "Estamos tendo problemas para buscar as atualizações.",

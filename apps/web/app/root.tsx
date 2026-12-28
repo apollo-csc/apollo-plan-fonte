@@ -18,6 +18,7 @@ import { cn } from "@plane/utils";
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
 import favicon32 from "@/app/assets/favicon/favicon-32x32.png?url";
 import faviconIco from "@/app/assets/favicon/favicon.ico?url";
+import faviconSvg from "@/app/assets/favicon/favicon.svg?url";
 import icon180 from "@/app/assets/icons/icon-180x180.png?url";
 import icon512 from "@/app/assets/icons/icon-512x512.png?url";
 import ogImage from "@/app/assets/og-image.png?url";
@@ -36,6 +37,7 @@ const APP_TITLE = "ApolloPlan | Gestão inteligente";
 export const links: LinksFunction = () => [
   { rel: "icon", type: "image/png", sizes: "32x32", href: favicon32 },
   { rel: "icon", type: "image/png", sizes: "16x16", href: favicon16 },
+  { rel: "icon", type: "image/svg+xml", href: faviconSvg },
   { rel: "shortcut icon", href: faviconIco },
   { rel: "manifest", href: "/site.webmanifest.json" },
   { rel: "apple-touch-icon", href: icon512 },

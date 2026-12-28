@@ -1,6 +1,6 @@
 # Modificações da Apollo Solution em relação ao Plane CE v1.3.1
 
-Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `ed515a1439d3f0bb0ffef0e8d38e5c21005bb3dd`.
+Base: `d0a4adc55bb1fa5b8c221c0c680b992d2677e9c5`. Versão: `139a4b14bdc128444f4a12cda39c32a667d06f30`.
 Legenda: A = incluído, M = modificado, D = removido, R = renomeado.
 
 ```
@@ -41,6 +41,7 @@ M	apps/admin/app/assets/favicon/apple-touch-icon.png
 M	apps/admin/app/assets/favicon/favicon-16x16.png
 M	apps/admin/app/assets/favicon/favicon-32x32.png
 M	apps/admin/app/assets/favicon/favicon.ico
+A	apps/admin/app/assets/favicon/favicon.svg
 D	apps/admin/app/assets/images/logo-spinner-dark.gif
 D	apps/admin/app/assets/images/logo-spinner-light.gif
 M	apps/admin/app/assets/images/plane-takeoff.png
@@ -74,6 +75,7 @@ M	apps/admin/hooks/oauth/core.tsx
 M	apps/admin/hooks/oauth/index.ts
 M	apps/admin/hooks/use-sidebar-menu/core.ts
 M	apps/admin/providers/core.tsx
+A	apps/admin/public/favicon.ico
 M	apps/admin/public/favicon/android-chrome-192x192.png
 M	apps/admin/public/favicon/android-chrome-512x512.png
 M	apps/admin/public/site.webmanifest.json
@@ -194,6 +196,7 @@ M	apps/space/app/assets/favicon/apple-touch-icon.png
 M	apps/space/app/assets/favicon/favicon-16x16.png
 M	apps/space/app/assets/favicon/favicon-32x32.png
 M	apps/space/app/assets/favicon/favicon.ico
+A	apps/space/app/assets/favicon/favicon.svg
 M	apps/space/app/assets/favicon/site.webmanifest
 D	apps/space/app/assets/images/logo-spinner-dark.gif
 D	apps/space/app/assets/images/logo-spinner-light.gif
@@ -249,6 +252,7 @@ M	apps/space/helpers/date-time.helper.ts
 M	apps/space/hooks/oauth/core.tsx
 M	apps/space/hooks/oauth/index.ts
 M	apps/space/lib/instance-provider.tsx
+A	apps/space/public/favicon.ico
 M	apps/space/public/favicon/android-chrome-192x192.png
 M	apps/space/public/favicon/android-chrome-512x512.png
 M	apps/space/public/site.webmanifest.json
@@ -259,6 +263,7 @@ M	apps/web/app/(all)/[workspaceSlug]/(projects)/analytics/[tabId]/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/browse/[workItem]/work-item-header.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/drafts/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/extended-project-sidebar.tsx
+M	apps/web/app/(all)/[workspaceSlug]/(projects)/header.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/profile/[userId]/activity/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/cycles/page.tsx
 M	apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/archives/header.tsx
@@ -354,6 +359,7 @@ M	apps/web/app/assets/favicon/apple-touch-icon.png
 M	apps/web/app/assets/favicon/favicon-16x16.png
 M	apps/web/app/assets/favicon/favicon-32x32.png
 M	apps/web/app/assets/favicon/favicon.ico
+A	apps/web/app/assets/favicon/favicon.svg
 M	apps/web/app/assets/icons/icon-180x180.png
 M	apps/web/app/assets/icons/icon-512x512.png
 D	apps/web/app/assets/images/logo-spinner-dark.gif
@@ -812,6 +818,7 @@ M	apps/web/core/components/settings/profile/sidebar/header.tsx
 M	apps/web/core/components/settings/project/content/feature-control-item.tsx
 M	apps/web/core/components/settings/project/sidebar/header.tsx
 M	apps/web/core/components/settings/workspace/sidebar/header.tsx
+M	apps/web/core/components/sidebar/add-button.tsx
 M	apps/web/core/components/sidebar/resizable-sidebar.tsx
 M	apps/web/core/components/sidebar/sidebar-navigation.tsx
 M	apps/web/core/components/sidebar/sidebar-wrapper.tsx
@@ -854,6 +861,7 @@ M	apps/web/core/components/workspace/sidebar/favorites/favorite-items/common/fav
 M	apps/web/core/components/workspace/sidebar/favorites/favorite-items/common/favorite-item-quick-action.tsx
 M	apps/web/core/components/workspace/sidebar/help-section/root.tsx
 M	apps/web/core/components/workspace/sidebar/projects-list.tsx
+M	apps/web/core/components/workspace/sidebar/quick-actions.tsx
 M	apps/web/core/components/workspace/sidebar/sidebar-menu-items.tsx
 M	apps/web/core/components/workspace/sidebar/user-menu-root.tsx
 M	apps/web/core/components/workspace/views/default-view-quick-action.tsx
@@ -885,6 +893,7 @@ M	apps/web/core/store/user/settings.store.ts
 M	apps/web/helpers/authentication.helper.tsx
 M	apps/web/helpers/cover-image.helper.ts
 M	apps/web/manifest.json
+A	apps/web/public/favicon.ico
 M	apps/web/public/favicon/android-chrome-192x192.png
 M	apps/web/public/favicon/android-chrome-512x512.png
 M	apps/web/public/icons/icon-192x192.png
@@ -905,6 +914,8 @@ A	brand/apolloplan-lockup-branco.png
 A	brand/apolloplan-lockup-branco.svg
 A	brand/apolloplan-lockup-verde.png
 A	brand/apolloplan-lockup-verde.svg
+A	brand/favicon/LEIA-ME.md
+A	brand/favicon/confere.mjs
 A	build.apollo.yml
 M	packages/constants/package.json
 M	packages/constants/src/analytics/common.ts
